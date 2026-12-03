@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Roteiro Sunbringer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Sunbringer">
+<meta name="theme-color" content="#000000">
+<style>
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-display:swap;src:url("fonts/barlow-condensed-latin-800-italic.woff2") format("woff2")}
+@font-face{font-family:Rubik;font-style:normal;font-weight:400;font-display:swap;src:url("fonts/rubik-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Rubik;font-style:normal;font-weight:500;font-display:swap;src:url("fonts/rubik-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:Rubik;font-style:normal;font-weight:700;font-display:swap;src:url("fonts/rubik-latin-700-normal.woff2") format("woff2")}
+</style>
+<style>
+/* VOICE everyday game guide, loud like a game menu, ordered like a checklist
+   IDEA the agent upgrade screen: skill rows of level pips, a promotion track, an inventory of materials
+   PICTURE the skill board, every level a slanted pip coloured by the phase that pays for it
+   COLOUR black panels on charcoal; lime marks phase 1 and focus, fire orange phase 2, cyan phase 3
+   TYPE Barlow Condensed 800 italic for names and numbers + Rubik for text
+   LAYOUT title across the top, board full width beneath; phases as bands with hanging level numbers; cost table beside the farm list; one column on phones */
+:root{color-scheme:dark;--bg:#151515;--panel:#050505;--line:#2f2f2f;--ink:#f3f3ee;--mute:#a9a9a2;--lime:#cdf23b;--fire:#ff6b2c;--cyan:#4fd0f5;--base:#5d5d5d;--empty:#1f1f1f;--disp:"Barlow Condensed","Arial Narrow",sans-serif;--text:Rubik,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text);overflow-x:clip}
+a{color:var(--lime)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.tape{height:10px;background:repeating-linear-gradient(-45deg,var(--lime) 0 12px,#000 12px 24px)}
+.top{background:#000;border-bottom:1.5px solid var(--line)}
+h1,h2,h3{font-family:var(--disp);font-style:italic;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px);max-width:18ch}
+h2{font-size:clamp(28px,3.4vw,38px)}
+h3{font-size:28px}
+.lede{font-size:17px;max-width:60ch;margin:14px 0 0}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:18px}
+.rank{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--lime);color:#000;font:italic 800 26px/1 var(--disp)}
+.chip{display:inline-block;padding:5px 14px;border:1.5px solid var(--line);border-radius:4px;transform:skewX(-12deg);font-size:14px;font-weight:500}
+.chip>span{display:inline-block;transform:skewX(12deg)}
+.chip.fire{border-color:var(--fire);color:var(--fire)}
+.tabs{display:flex;gap:8px;margin-top:24px;overflow-x:auto;padding:4px 2px}
+.tabs a,.btn{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#1b1b1b;color:var(--ink);font:700 15px/1 var(--text);text-decoration:none;cursor:pointer}
+.tabs b{font-weight:700}
+.tabs small{display:none}
+.tabs a:hover,.btn:hover{border-color:var(--lime)}
+.tabs a:active,.btn:active{background:var(--lime);color:#000}
+@media (min-width:900px){.hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:24px 56px;align-items:center}.tabs{flex-direction:column;gap:10px;margin:0;padding:0;overflow:visible}.tabs a{min-height:64px;padding:10px 22px;border-radius:14px;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}.tabs b{font:italic 800 28px/1 var(--disp)}.tabs small{display:block;font:400 14px/1.3 var(--text);color:var(--mute)}.tabs a:hover{background:var(--lime);border-color:var(--lime);color:#000}.tabs a:hover small{color:#222}}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.metas{display:flex;flex-direction:column}
+.sechead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 28px;margin-bottom:20px}
+.sechead p{margin:8px 0 0;color:var(--mute);max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--mute)}
+.legend li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.sw{width:20px;height:12px;border-radius:2px;transform:skewX(-14deg)}
+.dia{width:9px;height:9px;margin:0 5px;background:var(--ink);transform:rotate(45deg)}
+.board{background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:6px 22px}
+.row{display:grid;grid-template-columns:210px minmax(0,1fr) 70px 270px;grid-template-areas:"nm bar tgt why";gap:10px 22px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.nm{grid-area:nm;display:flex;align-items:center;gap:12px}
+.pr{flex:none;width:28px;text-align:center;font:italic 800 36px/1 var(--disp);color:var(--lime)}
+@supports (-webkit-text-stroke:1px #000){.pr{color:transparent;-webkit-text-stroke:1.5px var(--lime)}}
+.nm strong{display:block;font-size:17px;line-height:1.25}
+.nm small{display:block;font-size:13px;color:var(--mute)}
+.bar{grid-area:bar;display:grid;gap:5px;padding-top:12px}
+.c12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.c6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.seg{position:relative;height:24px;border-radius:3px;transform:skewX(-14deg);transform-origin:left center;background:var(--empty);box-shadow:inset 0 0 0 1px #2d2d2d}
+.seg b{display:block;transform:skewX(14deg);text-align:center;font:italic 800 16px/24px var(--disp);color:#000}
+.seg i{display:none}
+.p1{background:var(--lime);box-shadow:none}
+.p2{background:var(--fire);box-shadow:none}
+.p3{background:var(--cyan);box-shadow:none}
+.base{background:var(--base);box-shadow:none}
+.opt{background:repeating-linear-gradient(90deg,var(--cyan) 0 3px,transparent 3px 7px);box-shadow:inset 0 0 0 1.5px var(--cyan)}
+.seg.h::after{content:"";position:absolute;top:-12px;left:50%;width:8px;height:8px;margin-left:-4px;background:var(--ink);transform:skewX(14deg) rotate(45deg)}
+.seg.on{animation:fill .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 12ms)}
+@keyframes fill{from{transform:skewX(-14deg) scaleX(0)}to{transform:skewX(-14deg) scaleX(1)}}
+.tgt{grid-area:tgt;text-align:right;font:italic 800 42px/1 var(--disp)}
+.tgt small{display:block;font:500 13px/1.3 var(--text);color:var(--mute)}
+.why{grid-area:why;margin:0;font-size:14px;color:var(--mute)}
+.note{color:var(--mute);font-size:15px;margin:14px 0 0;max-width:70ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.phase{--c:var(--lime);background:var(--panel);border:1.5px solid var(--c);border-radius:20px;padding:24px 26px;margin-top:18px}
+.phase.f2{--c:var(--fire)}
+.phase.f3{--c:var(--cyan)}
+.ph-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(200px,.8fr);gap:14px 32px;align-items:end;padding-bottom:18px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.ph-top{display:flex;align-items:flex-end;gap:16px}
+.ph-n{font:italic 800 92px/.8 var(--disp);color:var(--c)}
+@supports (-webkit-text-stroke:1px #000){.ph-n{color:transparent;-webkit-text-stroke:2px var(--c)}}
+.rng{display:block;color:var(--c);font-weight:700;font-size:15px;margin-top:4px}
+.ph-d{color:var(--mute);font-size:15px;margin:0}
+.prog{height:10px;background:#202020;border-radius:2px;transform:skewX(-14deg);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--c);transition:width .3s}
+.cnt{font-size:14px;color:var(--mute);margin:8px 0 0}
+.bagt{font-weight:700;font-size:15px;margin:18px 0 10px}
+.bag{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.bag li{display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;background:#111;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.q{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.r{flex:none;width:22px;height:22px;border-radius:4px;transform:skewX(-10deg)}
+.r0{background:#f1d35a}
+.r1{background:#93c47d}
+.r2{background:#5aa9ff}
+.r3{background:#b57cff}
+.r4{background:#ff9d2b}
+.cap{font-size:13px;color:var(--mute);margin:0 0 8px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.item{border-bottom:1px solid var(--line)}
+.item label{display:grid;grid-template-columns:30px 60px minmax(0,1fr);align-items:center;gap:16px;min-height:58px;padding:9px 2px;cursor:pointer}
+.k{font:italic 800 36px/1 var(--disp);color:var(--c);text-align:right}
+.t{font-weight:700;line-height:1.3}
+.d{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
+@media (min-width:900px){.t{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:4px 28px;align-items:baseline}.d{margin-top:0;font-size:15px}}
+.item input{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin:0;border:2px solid #5a5a5a;border-radius:5px;background:#101010;display:grid;place-content:center;transform:skewX(-10deg);cursor:pointer}
+.item input::after{content:"";width:12px;height:7px;border-left:3px solid #000;border-bottom:3px solid #000;transform:translateY(-2px) rotate(-45deg);opacity:0}
+.item input:checked{background:var(--c);border-color:var(--c)}
+.item input:checked::after{opacity:1}
+.item input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.item label:hover input{border-color:var(--c)}
+.item.done .t{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--c);text-decoration-thickness:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 32px;align-items:stretch}
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:10px 16px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:14px;font-weight:500;color:var(--mute)}
+td.sv{color:var(--lime);font-weight:700}
+.farm{padding:20px 22px}
+.farm h3{font-size:26px}
+.farm ul{list-style:none;margin:10px 0 0;padding:0}
+.farm li{padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.farm b{display:block}
+.farm span{color:var(--mute)}
+footer{background:#000;border-top:1.5px solid var(--line)}
+.src{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 28px}
+.src li{padding:12px 0;border-top:1px solid var(--line)}
+.src a{font-weight:700;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.src span{display:block;color:var(--mute);font-size:14px}
+.fine{color:var(--mute);font-size:14px;margin:22px 0 0;max-width:75ch}
+@media (min-width:1100px){.bar{padding-bottom:20px}.seg i{display:block;position:absolute;top:28px;left:0;right:0;transform:skewX(14deg);text-align:center;font:500 13px/1 var(--text);color:var(--mute)}}
+@media (max-width:1099px){.row{grid-template-columns:200px minmax(0,1fr) 64px;grid-template-areas:"nm bar tgt" "nm why why"}}
+@media (max-width:860px){.phase{padding:20px 18px}.ph-head{grid-template-columns:minmax(0,1fr);align-items:start}.ph-n{font-size:72px}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.sechead.sh1{display:contents}.sh1 h2{margin-bottom:16px}.metas .legend{order:2;margin-top:14px}.metas .note{order:3}.board{padding:4px 16px}.row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm tgt" "bar bar" "why why";gap:8px 12px;padding:16px 0}.tgt{font-size:36px}.seg{height:22px}.seg b{line-height:22px}.item label{grid-template-columns:30px 44px minmax(0,1fr);gap:12px}.k{font-size:30px}table{font-size:13px}th,td{padding:8px 5px}.panel{padding:6px 10px}.tabs a{padding:0 15px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seg.on{animation:none}.prog i{transition:none}}
+body{-webkit-tap-highlight-color:transparent}
+a,button,label{touch-action:manipulation}
+</style>
+</head>
+<body>
+<div class="tape" aria-hidden="true"></div>
+<header class="band top">
+  <div class="wrap hgrid">
+    <div>
+      <div class="chips">
+        <span class="rank" title="Rank S">S</span>
+        <span class="chip"><span>Armorer</span></span>
+        <span class="chip fire"><span>Fogo</span></span>
+        <span class="chip"><span>3 em 1</span></span>
+      </div>
+      <h1>Sunbringer: roteiro de níveis e skills</h1>
+      <p class="lede">Core no F e Especial, Cadeia e Básico no 12. A Assistência para no 9 e a Esquiva fica no 1, e assim o plano gasta 3 Hamster Cage Passes em vez de 5.</p>
+    </div>
+    <nav class="tabs" aria-label="Seções da página">
+      <a href="#metas"><b>Metas</b><small>Até onde subir cada skill</small></a>
+      <a href="#roteiro"><b>Roteiro</b><small>Três fases com checklist</small></a>
+      <a href="#custo"><b>Custo</b><small>Materiais do plano inteiro</small></a>
+      <a href="#fontes"><b>Fontes</b><small>De onde vêm os números</small></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="metas" class="band">
+    <div class="wrap metas">
+      <div class="sechead sh1">
+        <h2>Core primeiro, depois Especial e Cadeia</h2>
+        <ul class="legend" aria-label="Legenda">
+          <li><span class="sw p1"></span>Fase 1</li>
+          <li><span class="sw p2"></span>Fase 2</li>
+          <li><span class="sw p3"></span>Fase 3</li>
+          <li><span class="sw opt"></span>Opcional</li>
+          <li><span class="sw base"></span>Nível inicial</li>
+          <li><span class="dia"></span>Gasta 1 Hamster Cage Pass</li>
+        </ul>
+      </div>
+      <div class="board" id="board" role="list"></div>
+      <p class="note">Os guias concordam em Core primeiro e Especial logo depois. A ordem entre Cadeia e Básico muda de guia para guia, e a diferença é pequena.</p>
+    </div>
+  </section>
+
+  <section id="roteiro" class="band">
+    <div class="wrap">
+      <div class="sechead">
+        <div>
+          <h2>Três fases, no ritmo do nível da agente</h2>
+          <p>As promoções caem nos níveis 10, 20, 30, 40 e 50. Cada letra da Core e cada novo teto de skill liberam nos níveis 15, 25, 35, 45, 55 e 60. Marque o que já fez: fica salvo no seu iPhone, mesmo sem internet.</p>
+        </div>
+        <button class="btn" id="reset" type="button">Limpar marcações</button>
+      </div>
+      <div id="phases"></div>
+    </div>
+  </section>
+
+  <section id="custo" class="band">
+    <div class="wrap grid2">
+      <div>
+        <div class="sechead">
+          <div>
+            <h2 id="custoTitle">O plano economiza 2 Hamster Cage Passes e 837,5 mil Dennies</h2>
+            <p>Comparado a levar as cinco skills ao 12. Sem W-Engine e sem Drive Discs.</p>
+          </div>
+        </div>
+        <div class="panel scroll">
+          <table>
+            <thead><tr><th>Material</th><th>Plano</th><th>Máximo</th><th>Economia</th></tr></thead>
+            <tbody id="costBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <aside class="panel farm" aria-labelledby="farmTitle">
+        <h3 id="farmTitle">Onde farmar</h3>
+        <ul>
+          <li><b>Burn Chips e Armorer Seals</b><span>HIA Combat Simulation</span></li>
+          <li><b>HDD da Core</b><span>Expert Challenge, 40 de bateria por run</span></li>
+          <li><b>Drop do boss semanal</b><span>Notorious Hunt, com limite por semana</span></li>
+          <li><b>Hamster Cage Pass</b><span>Passe de batalha (New Eridu City Fund) e eventos</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer id="fontes" class="band">
+  <div class="wrap">
+    <h2>Fontes</h2>
+    <ul class="src">
+      <li><a href="https://www.icy-veins.com/zenless-zone-zero/sunbringer-guide-best-builds">Icy Veins: guia da Sunbringer</a><span>Ordem das skills e o que cada uma melhora</span></li>
+      <li><a href="https://www.ldshop.gg/blog/zenless-zone-zero/sunbringer-build.html">LDShop: build da Sunbringer</a><span>Metas por skill e resumo do kit</span></li>
+      <li><a href="https://www.u7buy.com/blog/zenless-zone-zero-sunbringer-materials/">u7buy: materiais da Sunbringer</a><span>Custos por nível de promoção, skill e Core</span></li>
+      <li><a href="https://www.u7buy.com/blog/zenless-zone-zero-sunbringer-build/">u7buy: build da Sunbringer</a><span>Ordem das skills</span></li>
+      <li><a href="https://zenless-zone-zero.fandom.com/wiki/Soldier_11">Wiki do ZZZ (Fandom)</a><span>Níveis de agente que liberam skills e Core</span></li>
+      <li><a href="https://www.icy-veins.com/zenless-zone-zero/agent-leveling">Icy Veins: guia de nivelamento</a><span>EXP do 1 ao 60 e totais por agente</span></li>
+    </ul>
+    <p class="fine">Atualizado em 2 de dezembro de 2026, dia do lançamento da 3.4. Os custos de promoção e de Core vêm de dados do beta e podem mudar. Guia de fã, sem afiliação com a HoYoverse.</p>
+  </div>
+</footer>
+
+<script>
+{
+const nf=new Intl.NumberFormat('pt-BR');
+const n=x=>nf.format(x);
+const k=d=>d>=1e6?nf.format(Math.round(d/1e4)/100)+' mi':nf.format(d/1e3)+' mil';
+
+const SK=[null,null,{b:2,d:2000},{b:3,d:3000},{a:2,d:6000},{a:3,d:9000},{a:4,d:12000},{a:6,d:18000},{s:5,d:45000},{s:8,d:67500},{s:10,d:90000},{s:12,d:112500},{s:15,h:1,d:135000}];
+const CORE={A:{d:5000},B:{x:2,d:12000},C:{x:4,d:28000},D:{x:9,w:2,d:60000},E:{x:15,w:3,d:100000},F:{x:30,w:4,d:200000}};
+const PROMO={10:{sb:4,d:24000},20:{sa:12,d:56000},30:{sa:20,d:120000},40:{st:10,d:200000},50:{st:20,d:400000}};
+const NAME={d:'Dennies',sb:'Basic Armorer Seal',sa:'Advanced Armorer Seal',st:'Bladebearer Seal',b:'Basic Burn Chip',a:'Advanced Burn Chip',s:'Specialized Burn Chip',x:'HDD do Expert Challenge',w:'Drop do boss semanal',h:'Hamster Cage Pass'};
+const RAR={d:'r0',sb:'r1',sa:'r2',st:'r3',b:'r1',a:'r2',s:'r3',x:'r3',w:'r4',h:'r4'};
+const ORDER=['d','sb','sa','st','b','a','s','x','w','h'];
+
+const PLAN=[
+  {promo:[10,20,30],core:'ABC',sk:[['ex',2,7],['chain',2,7],['basic',2,7]]},
+  {promo:[40,50],core:'DEF',sk:[['ex',8,12],['chain',8,12]]},
+  {promo:[],core:'',sk:[['basic',8,12],['assist',2,9]]}
+];
+
+const add=(bag,c)=>{for(const key in c)bag[key]=(bag[key]||0)+c[key];return bag};
+const cost=p=>{const bag={};p.promo.forEach(l=>add(bag,PROMO[l]));[...p.core].forEach(c=>add(bag,CORE[c]));p.sk.forEach(([,a,b])=>{for(let L=a;L<=b;L++)add(bag,SK[L])});return bag};
+const phaseCost=PLAN.map(cost);
+const plan=phaseCost.reduce((t,b)=>add(t,b),{});
+const max={};
+Object.values(PROMO).forEach(c=>add(max,c));
+Object.values(CORE).forEach(c=>add(max,c));
+for(let i=0;i<5;i++)for(let L=2;L<=12;L++)add(max,SK[L]);
+
+const ROWS=[
+  {id:'core',nm:'Core Skill',sub:'Habilidade central',tgt:'F',why:'Sobe os buffs de dano e o multiplicador de Ember Scar. O Midnight Sun dá Taxa CRIT e ignora DEF.'},
+  {id:'ex',nm:'Ataque Especial',sub:'EX e finalizadores',tgt:12,why:'Os EX e os finalizadores movem o loop de dano, e os multiplicadores escalam com DEF.'},
+  {id:'chain',nm:'Ataque em Cadeia',sub:'Inclui as duas Ultimates',tgt:12,why:'Cada nível melhora os dois Chain Attacks e as duas Ultimates.'},
+  {id:'basic',nm:'Ataque Básico',sub:'Combos e Gathering Blades',tgt:12,why:'O Gathering Blades abre a sequência de burst.'},
+  {id:'assist',nm:'Assistência',sub:'Parry da Dracaene',tgt:9,opt:11,why:'O parry dá Daze e aplica Gash, e sai mais que a esquiva.'},
+  {id:'dodge',nm:'Esquiva',sub:'Contra-ataque',tgt:1,why:'Não precisa subir.'}
+];
+
+const phaseOf=(id,L)=>{for(let i=0;i<PLAN.length;i++){for(const [sid,a,b] of PLAN[i].sk){if(sid===id&&L>=a&&L<=b)return i+1}}return 0};
+let idx=0;
+const segs=r=>{
+  if(r.id==='core')return [...'ABCDEF'].map(c=>{const ph=PLAN.findIndex(p=>p.core.includes(c))+1;return `<span class="seg p${ph} on" style="--i:${idx++}"><b>${c}</b></span>`}).join('');
+  let out='';
+  for(let L=1;L<=12;L++){
+    const ph=phaseOf(r.id,L);
+    const cls=L===1?'base':ph?'p'+ph:(r.opt&&L<=r.opt?'opt':'');
+    const on=cls?' on':'';
+    const h=L===12&&ph?' h':'';
+    out+=`<span class="seg ${cls}${on}${h}"${on?` style="--i:${idx++}"`:''}><i>${L}</i></span>`;
+  }
+  return out;
+};
+const desc=r=>{
+  if(r.id==='core')return 'Meta F: letras A a C na fase 1 e D a F na fase 2.';
+  const parts=[];
+  PLAN.forEach((p,i)=>p.sk.forEach(([sid,a,b])=>{if(sid===r.id)parts.push(`níveis ${a} a ${b} na fase ${i+1}`)}));
+  return `Meta ${r.tgt}`+(parts.length?': '+parts.join(' e '):', fica no nível inicial')+(r.opt?`, opcional até ${r.opt}`:'')+'.';
+};
+document.getElementById('board').innerHTML=ROWS.map((r,i)=>`<div class="row" role="listitem"><div class="nm"><span class="pr" aria-hidden="true">${i+1}</span><div><strong>${r.nm}</strong><small>${r.sub}</small></div></div><div class="bar ${r.id==='core'?'c6':'c12'}" aria-hidden="true">${segs(r)}</div><div class="tgt" aria-hidden="true">${r.tgt}${r.opt?`<small>ou ${r.opt}</small>`:''}</div><p class="why">${r.why}</p><span class="sr">${desc(r)}</span></div>`).join('');
+
+const PH=[
+  {t:'Ligar o kit',rng:'Fase 1, do Lv 1 ao 40',p:'Fase barata: até o nível 7, as skills só pedem chips básicos e avançados.',cap:'Lv da agente',it:[
+    {k:'10',pr:10},
+    {k:'15',t:'Core A e skills no 3',d:'Especial, Cadeia e Básico'},
+    {k:'20',pr:20},
+    {k:'25',t:'Core B e skills no 5',d:'As mesmas três'},
+    {k:'30',pr:30},
+    {k:'35',t:'Core C e skills no 7',d:'As mesmas três'}]},
+  {t:'Pico de força',rng:'Fase 2, do Lv 40 ao 60',p:'Core D a F e as duas skills principais no 12. Aqui entram o boss semanal e os primeiros Hamster Cage Passes.',cap:'Lv da agente',it:[
+    {k:'40',pr:40},
+    {k:'45',t:'Core D, Especial e Cadeia no 9',d:'Primeiros drops do boss semanal'},
+    {k:'50',pr:50},
+    {k:'55',t:'Core E, Especial e Cadeia no 11'},
+    {k:'60',t:'Core F, Especial e Cadeia no 12',d:'Usa 2 Hamster Cage Passes'},
+    {k:'W',t:'W-Engine no 60, junto com a agente',d:'4, 32 e 30 componentes de Armorer e 400 mil Dennies, fora do custo da fase'}]},
+  {t:'Acabamento',rng:'Fase 3, no Lv 60',p:'Com a agente pronta, use o que sobrar.',cap:'Meta da skill',it:[
+    {k:'12',t:'Ataque Básico de 8 a 12',d:'Usa o terceiro Hamster Cage Pass'},
+    {k:'9',t:'Assistência até 9',d:'Suba até 11 se você apara muito. Até o 11, nenhuma skill gasta Hamster Cage Pass.'},
+    {k:'1',t:'Esquiva fica no 1',d:'Só suba se sobrar tudo'}]}
+];
+const promoText=l=>{const c=PROMO[l];const key=Object.keys(c).find(x=>x!=='d');return `${c[key]} ${NAME[key]}s e ${k(c.d)} Dennies`};
+const bagHTML=b=>ORDER.filter(x=>b[x]).map(x=>`<li><span class="r ${RAR[x]}"></span><span class="q">${x==='d'?k(b[x]):'×'+n(b[x])}</span><span>${NAME[x]}</span></li>`).join('');
+
+const phEl=document.getElementById('phases');
+phEl.innerHTML=PH.map((ph,i)=>`<article class="phase f${i+1}"><div class="ph-head"><div class="ph-top"><span class="ph-n" aria-hidden="true">${i+1}</span><div><h3>${ph.t}</h3><span class="rng">${ph.rng}</span></div></div><p class="ph-d">${ph.p}</p><div><div class="prog" aria-hidden="true"><i></i></div><p class="cnt" aria-live="polite"></p></div></div><p class="cap">${ph.cap}</p><ul class="list">${ph.it.map((it,j)=>{const id=`f${i+1}-${j}`;const t=it.pr?'Promover':it.t;const d=it.pr?promoText(it.pr):(it.d||'');return `<li class="item"><label for="${id}"><input type="checkbox" id="${id}" data-id="${id}"><span class="k">${it.k}</span><span class="t"><span>${t}</span>${d?`<span class="d">${d}</span>`:''}</span></label></li>`}).join('')}</ul><p class="bagt">Custo da fase</p><ul class="bag">${bagHTML(phaseCost[i])}</ul></article>`).join('');
+
+const KEY='sunbringer-roteiro-v1';
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}};
+const boxes=[...phEl.querySelectorAll('input')];
+const sync=()=>{
+  phEl.querySelectorAll('.phase').forEach(a=>{
+    const bx=[...a.querySelectorAll('input')];
+    const c=bx.filter(b=>b.checked).length;
+    a.querySelector('.prog i').style.width=(c/bx.length*100)+'%';
+    a.querySelector('.cnt').textContent=c===bx.length?'Fase completa':`${c} de ${bx.length} feitos`;
+    bx.forEach(b=>b.closest('.item').classList.toggle('done',b.checked));
+  });
+};
+boxes.forEach(b=>{
+  b.checked=done.has(b.dataset.id);
+  b.addEventListener('change',()=>{if(b.checked)done.add(b.dataset.id);else done.delete(b.dataset.id);save();sync()});
+});
+const reset=document.getElementById('reset');
+let undo=null,timer=0;
+reset.addEventListener('click',()=>{
+  if(undo){done=new Set(undo);undo=null;clearTimeout(timer);reset.textContent='Limpar marcações'}
+  else{undo=[...done];done.clear();reset.textContent='Desfazer';timer=setTimeout(()=>{undo=null;reset.textContent='Limpar marcações'},8000)}
+  boxes.forEach(b=>b.checked=done.has(b.dataset.id));
+  save();sync();
+});
+sync();
+
+const fixed=[
+  ['Armorer Seals (básico, avançado e Bladebearer)',`${plan.sb}/${plan.sa}/${plan.st}`,`${max.sb}/${max.sa}/${max.st}`],
+  ['HDD do Expert Challenge',n(plan.x),n(max.x)],
+  ['Drop do boss semanal',n(plan.w),n(max.w)],
+  ['Senior Investigator Log','≈300','≈300']
+];
+document.getElementById('costBody').innerHTML=
+  [['Dennies','d'],['Basic Burn Chip','b'],['Advanced Burn Chip','a'],['Specialized Burn Chip','s'],['Hamster Cage Pass','h']]
+  .map(([label,key])=>{const sv=max[key]-plan[key];return `<tr><td>${label}</td><td>${n(plan[key])}</td><td>${n(max[key])}</td><td class="sv">${sv?n(sv):'—'}</td></tr>`}).join('')+
+  fixed.map(([label,a,b])=>`<tr><td>${label}</td><td>${a}</td><td>${b}</td><td>—</td></tr>`).join('');
+document.getElementById('custoTitle').textContent=`O plano economiza ${n(max.h-plan.h)} Hamster Cage Passes e ${k(max.d-plan.d)} Dennies`;
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}
+</script>
+</body>
+</html>
