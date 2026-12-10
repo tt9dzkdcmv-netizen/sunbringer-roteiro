@@ -1,6 +1,6 @@
 // Guarda a página e os arquivos dela no aparelho para abrir sem internet.
 // Ao publicar uma versão nova, troque o nome do cache (v1 -> v2).
-const CACHE = 'sunbringer-v1';
+const CACHE = 'sunbringer-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -16,7 +16,9 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
   );
 });
 
