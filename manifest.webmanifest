@@ -1,8 +1,8 @@
 {
-  "name": "Roteiros Sunbringer e Robin",
-  "short_name": "Roteiros",
-  "description": "Roteiros de níveis e skills da Sunbringer e da Robin, com checklist offline.",
-  "lang": "pt-BR",
+  "name": "Sunbringer and Robin Roadmaps",
+  "short_name": "Roadmaps",
+  "description": "Level and skill roadmaps for Sunbringer and Robin, with an offline checklist.",
+  "lang": "en-US",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

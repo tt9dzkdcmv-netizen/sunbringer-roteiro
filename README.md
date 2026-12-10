@@ -1,7 +1,7 @@
-# Roteiros Sunbringer e Robin
+# Sunbringer and Robin Roadmaps
 
-Guia de fã com os roteiros de níveis e skills da Sunbringer e da Robin (Zenless Zone Zero 3.4), cada uma em sua aba, feito para instalar na tela inicial do iPhone e funcionar offline.
+A fan guide with level and skill roadmaps for Sunbringer and Robin (Zenless Zone Zero 3.4), each in its own tab, built to install on an iPhone home screen and work offline.
 
-Para instalar: abra o link do GitHub Pages no Safari, toque em Compartilhar e escolha "Adicionar à Tela de Início". Abra pelo ícone uma vez com internet; depois disso ele funciona sem conexão, e as marcações do checklist ficam salvas no aparelho.
+To install: open the GitHub Pages link in Safari, tap Share, and choose "Add to Home Screen". Open it from the icon once while online; after that it works without a connection, and your checklist stays saved on the device.
 
-Fontes: Barlow Condensed e Rubik, sob a SIL Open Font License (veja a pasta `fonts`). Sem afiliação com a HoYoverse.
+Fonts: Barlow Condensed and Rubik, under the SIL Open Font License (see the `fonts` folder). Not affiliated with HoYoverse.

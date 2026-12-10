@@ -1,6 +1,6 @@
-// Guarda a página e os arquivos dela no aparelho para abrir sem internet.
-// Ao publicar uma versão nova, troque o nome do cache (v1 -> v2).
-const CACHE = 'sunbringer-v3';
+// Stores the page and its files on the device so it opens without internet.
+// When publishing a new version, bump the cache name (v4 -> v5).
+const CACHE = 'sunbringer-v4';
 const ASSETS = [
   './',
   './index.html',
