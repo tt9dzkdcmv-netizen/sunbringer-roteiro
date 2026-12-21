@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Sunbringer and Robin Roadmaps</title>
+<title>ZZZ Agent Roadmaps</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,6 +27,7 @@
    LAYOUT agent tabs under the tape; per agent: title and menu, board full width, phases as bands, cost table beside the farm list; one column on phones */
 :root{color-scheme:dark;--bg:#151515;--panel:#050505;--line:#2f2f2f;--ink:#f3f3ee;--mute:#a9a9a2;--lime:#cdf23b;--fire:#ff6b2c;--cyan:#4fd0f5;--ether:#f472d0;--base:#5d5d5d;--empty:#1f1f1f;--disp:"Barlow Condensed","Arial Narrow",sans-serif;--text:Rubik,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:24px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text);overflow-x:clip}
 a{color:var(--lime)}
@@ -34,9 +35,9 @@ a{color:var(--lime)}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .tape{height:10px;background:repeating-linear-gradient(-45deg,var(--lime) 0 12px,#000 12px 24px)}
 .charbar{background:#000;padding:14px max(5vw,16px) 0}
-.chars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:620px}
+.chars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:900px}
 .char{display:flex;align-items:center;gap:12px;min-height:68px;padding:10px 16px 10px 10px;border-radius:14px;border:1.5px solid var(--line);background:#141414;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.char b{display:block;font:italic 800 28px/1 var(--disp)}
+.char b{display:flex;align-items:center;gap:8px;font:italic 800 28px/1 var(--disp)}
 .char small{display:block;font-size:13px;line-height:1.3;color:var(--mute);margin-top:3px}
 .char:hover{border-color:var(--lime)}
 .char:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -114,6 +115,32 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--lime);outline-offset:
 .bag{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .bag li{display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;background:#111;border:1px solid var(--line);border-radius:10px;font-size:14px}
 .nobag{margin:0;color:var(--mute);font-size:14px}
+.rank.a{background:#b57cff}
+.chip.phys{border-color:#f5c542;color:#f5c542}
+.chip.done{border-color:var(--lime);background:var(--lime);color:#000;font-weight:700}
+.chip.done>span{display:inline-flex;align-items:center;gap:7px}
+.done-badge{display:none;flex:none;position:relative;width:20px;height:20px;border-radius:4px;background:var(--lime);transform:skewX(-10deg)}
+.done-badge::after{content:"";position:absolute;left:5px;top:4px;width:9px;height:5px;border-left:3px solid #000;border-bottom:3px solid #000;transform:skewX(10deg) rotate(-45deg)}
+.char.is-done .done-badge{display:inline-block}
+.char[aria-selected=true] .done-badge,.chip.done .done-badge{background:#000}
+.char[aria-selected=true] .done-badge::after,.chip.done .done-badge::after{border-color:var(--lime)}
+.chip.done .done-badge{display:inline-block;width:16px;height:16px}
+.chip.done .done-badge::after{left:4px;top:3px;width:7px;height:4px;border-left-width:2.5px;border-bottom-width:2.5px}
+.phase h3{display:flex;align-items:center;gap:10px}
+.phase .done-badge{width:22px;height:22px;background:var(--c)}
+.ph-tog{display:none}
+.ph-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s ease}
+.ph-in{overflow:hidden;min-height:0}
+.phase.complete .ph-d,.phase.complete .ph-prog,.phase.complete .rng{display:none}
+.phase.complete .done-badge{display:inline-block}
+.phase.complete .ph-head{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-bottom:0;margin-bottom:0;border-bottom:0}
+.phase.complete .ph-tog{display:inline-flex;min-height:44px;padding:0 16px;font-size:14px}
+.phase.complete .ph-n{font-size:56px}
+.phase.complete:not(.open){padding-top:16px;padding-bottom:16px}
+.phase.complete:not(.open) .ph-body{grid-template-rows:0fr}
+.phase.complete.open .ph-head{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.noanim .ph-body{transition:none}
+.k.kx{font-size:26px}
 .q{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .r{flex:none;width:22px;height:22px;border-radius:4px;transform:skewX(-10deg)}
 .r0{background:#f1d35a}
@@ -169,8 +196,8 @@ footer{padding-top:0}
 @media (min-width:1100px){.bar{padding-bottom:20px}.seg i{display:block;position:absolute;top:28px;left:0;right:0;transform:skewX(14deg);text-align:center;font:500 13px/1 var(--text);color:var(--mute)}}
 @media (max-width:1099px){.row{grid-template-columns:200px minmax(0,1fr) 64px;grid-template-areas:"nm bar tgt" "nm why why"}}
 @media (max-width:860px){.phase{padding:20px 18px}.ph-head{grid-template-columns:minmax(0,1fr);align-items:start}.ph-n{font-size:72px}.grid2{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.sechead.sh1{display:contents}.sh1 h2{margin-bottom:16px}.metas .legend{order:2;margin-top:14px}.metas .note{order:3}.board{padding:4px 16px}.row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm tgt" "bar bar" "why why";gap:8px 12px;padding:16px 0}.tgt{font-size:36px}.seg{height:22px}.seg b{line-height:22px}.item label{grid-template-columns:30px 44px minmax(0,1fr);gap:12px}.k{font-size:30px}table{font-size:13px}th,td{padding:8px 5px}.panel{padding:6px 10px}.tabs a{padding:0 15px}.char{gap:9px;min-height:62px;padding:8px 10px 8px 8px}.char b{font-size:23px}.emb{width:40px;height:40px}.emb svg{width:30px;height:30px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seg.on{animation:none}.prog i{transition:none}}
+@media (max-width:640px){.sechead.sh1{display:contents}.sh1 h2{margin-bottom:16px}.metas .legend{order:2;margin-top:14px}.metas .note{order:3}.board{padding:4px 16px}.row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm tgt" "bar bar" "why why";gap:8px 12px;padding:16px 0}.tgt{font-size:36px}.seg{height:22px}.seg b{line-height:22px}.item label{grid-template-columns:30px 44px minmax(0,1fr);gap:12px}.k{font-size:30px}table{font-size:13px}th,td{padding:8px 5px}.panel{padding:6px 10px}.tabs a{padding:0 15px}.chars{gap:8px}.char{flex-direction:column;justify-content:center;gap:6px;min-height:88px;padding:10px 6px;text-align:center}.char small{display:none}.char b{justify-content:center;font-size:19px;gap:6px}.emb{width:38px;height:38px}.emb svg{width:28px;height:28px}.char .done-badge{width:16px;height:16px}.char .done-badge::after{left:4px;top:3px;width:7px;height:4px;border-left-width:2.5px;border-bottom-width:2.5px}.k.kx{font-size:22px}.phase.complete .ph-n{font-size:40px}.phase.complete h3{font-size:22px}.phase.complete .ph-tog{padding:0 14px}.ph-tog .tx{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seg.on{animation:none}.prog i{transition:none}.ph-body{transition:none}}
 body{-webkit-tap-highlight-color:transparent}
 a,button,label{touch-action:manipulation}
 </style>
@@ -180,13 +207,17 @@ a,button,label{touch-action:manipulation}
 <nav class="charbar" aria-label="Agents">
   <div class="wrap">
     <div class="chars" role="tablist">
-      <button class="char" type="button" role="tab" id="t-sunbringer" data-c="sunbringer" aria-controls="p-sunbringer" aria-selected="true">
+      <button class="char" type="button" role="tab" id="t-sunbringer" data-c="sunbringer" data-label="Sunbringer, Fire Armorer" aria-controls="p-sunbringer" aria-selected="true">
         <span class="emb"><svg viewBox="0 0 36 36" aria-hidden="true"><g stroke="#ff6b2c" stroke-width="3" stroke-linecap="round"><path d="M18 3v5M18 28v5M3 18h5M28 18h5M7.4 7.4l3.5 3.5M25.1 25.1l3.5 3.5M7.4 28.6l3.5-3.5M25.1 10.9l3.5-3.5"/></g><circle cx="18" cy="18" r="7.5" fill="#ff6b2c"/></svg></span>
-        <span><b>Sunbringer</b><small>Fire Armorer</small></span>
+        <span><b>Sunbringer<span class="done-badge" aria-hidden="true"></span></b><small>Fire Armorer</small></span>
       </button>
-      <button class="char" type="button" role="tab" id="t-robin" data-c="robin" aria-controls="p-robin" aria-selected="false" tabindex="-1">
+      <button class="char" type="button" role="tab" id="t-robin" data-c="robin" data-label="Robin, Ether Defense" aria-controls="p-robin" aria-selected="false" tabindex="-1">
         <span class="emb"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3l12 4.5v9.2c0 7.7-5 13.4-12 16.3C11 30.1 6 24.4 6 16.7V7.5z" fill="#f472d0"/><path d="M18 8.5l7 2.6v5.8c0 4.6-2.8 8.2-7 10.2" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-        <span><b>Robin</b><small>Ether Defense</small></span>
+        <span><b>Robin<span class="done-badge" aria-hidden="true"></span></b><small>Ether Defense</small></span>
+      </button>
+      <button class="char" type="button" role="tab" id="t-panyinhu" data-c="panyinhu" data-label="Pan Yinhu, Physical Defense" aria-controls="p-panyinhu" aria-selected="false" tabindex="-1">
+        <span class="emb"><svg viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="#f5c542" stroke-width="2.4" stroke-linecap="round"><path d="M12 4.5c-1.6 1.8 1.6 3.4 0 5.4M18 3.5c-1.6 1.8 1.6 3.4 0 5.4M24 4.5c-1.6 1.8 1.6 3.4 0 5.4"/></g><path d="M3.5 15h29c0 8.3-6.5 14.5-14.5 14.5S3.5 23.3 3.5 15z" fill="#f5c542"/><path d="M8.5 19.5c1.6 3.3 4.9 5.4 9.5 5.6" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span><b>Pan Yinhu<span class="done-badge" aria-hidden="true"></span></b><small>Physical Defense</small></span>
       </button>
     </div>
   </div>
@@ -201,6 +232,7 @@ a,button,label{touch-action:manipulation}
           <span class="chip"><span>Armorer</span></span>
           <span class="chip fire"><span>Fire</span></span>
           <span class="chip"><span>3-in-1</span></span>
+          <span class="chip done" id="done-sunbringer" hidden><span><span class="done-badge" aria-hidden="true"></span>Roadmap complete</span></span>
         </div>
         <h1>Sunbringer: level and skill roadmap</h1>
         <p class="lede">Core to F, and Special, Chain, and Basic to 12. Assist stops at 9 and Dodge stays at 1, so the plan uses 3 Hamster Cage Passes instead of 5.</p>
@@ -295,6 +327,7 @@ a,button,label{touch-action:manipulation}
           <span class="chip"><span>Defense</span></span>
           <span class="chip ether"><span>Ether</span></span>
           <span class="chip"><span>Free at login</span></span>
+          <span class="chip done" id="done-robin" hidden><span><span class="done-badge" aria-hidden="true"></span>Roadmap complete</span></span>
         </div>
         <h1>Robin: level and skill roadmap</h1>
         <p class="lede">Core to F and Special to 12. Chain, Assist, Basic, and Dodge stay at 1, so the plan uses just 1 Hamster Cage Pass instead of 5.</p>
@@ -379,11 +412,106 @@ a,button,label{touch-action:manipulation}
   </section>
 </div>
 
+<div id="p-panyinhu" class="pane" role="tabpanel" aria-labelledby="t-panyinhu" hidden>
+  <header class="band top">
+    <div class="wrap hgrid">
+      <div>
+        <div class="chips">
+          <span class="rank a" title="A-Rank">A</span>
+          <span class="chip"><span>Defense</span></span>
+          <span class="chip phys"><span>Physical</span></span>
+          <span class="chip"><span>Yunkui Summit</span></span>
+          <span class="chip done" id="done-panyinhu" hidden><span><span class="done-badge" aria-hidden="true"></span>Roadmap complete</span></span>
+        </div>
+        <h1>Pan Yinhu: level and skill roadmap</h1>
+        <p class="lede">Core to F, and Special and Chain to 12. Assist stops at 9, and Basic and Dodge stay at 1, so the plan uses 2 Hamster Cage Passes instead of 5.</p>
+      </div>
+      <nav class="tabs" aria-label="Pan Yinhu sections">
+        <a href="#panyinhu-goals"><b>Goals</b><small>How far to level each skill</small></a>
+        <a href="#panyinhu-roadmap"><b>Roadmap</b><small>Three phases with a checklist</small></a>
+        <a href="#panyinhu-cost"><b>Cost</b><small>Materials for the whole plan</small></a>
+        <a href="#panyinhu-sources"><b>Sources</b><small>Where the numbers come from</small></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="panyinhu-goals" class="band">
+      <div class="wrap metas">
+        <div class="sechead sh1">
+          <h2>Core first, then his two buff skills</h2>
+          <ul class="legend" aria-label="Legend">
+            <li><span class="sw p1"></span>Phase 1</li>
+            <li><span class="sw p2"></span>Phase 2</li>
+            <li><span class="sw p3"></span>Phase 3</li>
+            <li><span class="sw opt"></span>Optional</li>
+            <li><span class="sw base"></span>Starting level</li>
+            <li><span class="dia"></span>Uses 1 Hamster Cage Pass</li>
+          </ul>
+        </div>
+        <div class="board" id="board-panyinhu" role="list"></div>
+        <p class="note">Guides agree on Core first. Special and Chain trade places from guide to guide, and Assist comes right after them.</p>
+      </div>
+    </section>
+    <section id="panyinhu-roadmap" class="band">
+      <div class="wrap">
+        <div class="sechead">
+          <div>
+            <h2>Three phases, paced by his level</h2>
+            <p>Promotions happen at levels 10, 20, 30, 40, and 50. Each Core letter and each new skill cap unlocks at levels 15, 25, 35, 45, 55, and 60. Check off what you've done: it's saved on your iPhone, even offline.</p>
+          </div>
+          <button class="btn" id="reset-panyinhu" type="button">Clear checks</button>
+        </div>
+        <div id="phases-panyinhu"></div>
+      </div>
+    </section>
+    <section id="panyinhu-cost" class="band">
+      <div class="wrap grid2">
+        <div>
+          <div class="sechead">
+            <div>
+              <h2 id="custoTitle-panyinhu">This plan saves 3 Hamster Cage Passes and 1,337,500 Dennies</h2>
+              <p>Compared with taking all five skills to 12. W-Engine and Drive Discs not included.</p>
+            </div>
+          </div>
+          <div class="panel scroll">
+            <table>
+              <thead><tr><th>Material</th><th>Plan</th><th>Max</th><th>Savings</th></tr></thead>
+              <tbody id="costBody-panyinhu"></tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="panel farm" aria-labelledby="farm-panyinhu">
+          <h3 id="farm-panyinhu">Where to farm</h3>
+          <ul>
+            <li><b>Physical Chips and Defense Seals</b><span>HIA Combat Simulation</span></li>
+            <li><b>Core HDD</b><span>Expert Challenge, 40 Battery per run</span></li>
+            <li><b>Weekly boss drop</b><span>Notorious Hunt, limited each week</span></li>
+            <li><b>Hamster Cage Pass</b><span>Battle pass (New Eridu City Fund) and events</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <section id="panyinhu-sources" class="band srcband">
+    <div class="wrap">
+      <h2>Pan Yinhu sources</h2>
+      <ul class="src">
+        <li><a href="https://game8.co/games/Zenless-Zone-Zero/archives/517115">Game8: Pan Yinhu build</a><span>Skill order and what his buffs scale with</span></li>
+        <li><a href="https://www.icy-veins.com/zenless-zone-zero/pan-yinhu-guide-best-builds">Icy Veins: Pan Yinhu guide</a><span>Core first for a bigger Sheer Force boost</span></li>
+        <li><a href="https://www.prydwen.gg/zenless/characters/pan-yinhu">Prydwen: Pan Yinhu</a><span>How his EX passes Meridian Flow to the next agent</span></li>
+        <li><a href="https://esports.gg/guides/zenless-zone-zero-zzz/farm-for-pan-yinhus-materials-zenless-zone-zero/">esports.gg: Pan Yinhu materials</a><span>Defense Seals, Physical Chips, and Core costs</span></li>
+        <li><a href="https://gurugamer.com/mobile-games/zenless-zone-zero-pan-yinhu-build-guide-24871/amp">Gurugamer: Pan Yinhu build</a><span>ATK target for the Sheer Force cap</span></li>
+        <li><a href="https://zenless-zone-zero.fandom.com/wiki/Soldier_11">ZZZ Wiki (Fandom)</a><span>Agent levels that unlock skills and Core</span></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
 <footer class="band">
   <div class="wrap">
     <section class="panel backup" aria-labelledby="bk-title">
       <h3 id="bk-title">Move your checks somewhere else</h3>
-      <p>To reinstall the app or switch devices, copy the code with both agents' checks and paste it into the new app.</p>
+      <p>To reinstall the app or switch devices, copy the code with every agent's checks and paste it into the new app.</p>
       <div class="bk-row">
         <button class="btn" id="bk-copy" type="button">Copy progress</button>
         <input id="bk-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the code here" aria-label="Progress code">
@@ -391,7 +519,7 @@ a,button,label{touch-action:manipulation}
       </div>
       <p class="bk-msg" id="bk-msg" role="status"></p>
     </section>
-    <p class="fine">Updated December 10, 2026. Promotion and Core costs, and Robin's HP target, come from beta data and may change. Fan guide, not affiliated with HoYoverse.</p>
+    <p class="fine">Updated December 21, 2026. Promotion and Core costs for Sunbringer and Robin, and Robin's HP target, come from beta data and may change. Fan guide, not affiliated with HoYoverse.</p>
   </div>
 </footer>
 
@@ -401,6 +529,7 @@ const nf=new Intl.NumberFormat('en-US');
 const n=x=>nf.format(x);
 const k=d=>d>=1e6?nf.format(Math.round(d/1e4)/100)+'M':nf.format(d/1e3)+'K';
 const kd=d=>n(d)+' Dennies';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const SK=[null,null,{b:2,d:2000},{b:3,d:3000},{a:2,d:6000},{a:3,d:9000},{a:4,d:12000},{a:6,d:18000},{s:5,d:45000},{s:8,d:67500},{s:10,d:90000},{s:12,d:112500},{s:15,h:1,d:135000}];
 const CORE={A:{d:5000},B:{x:2,d:12000},C:{x:4,d:28000},D:{x:9,w:2,d:60000},E:{x:15,w:3,d:100000},F:{x:30,w:4,d:200000}};
@@ -467,6 +596,32 @@ const CH={
       {t:'Finishing touches',rng:'Phase 3, at Lv 60',p:'From here on, the investment goes into Drive Discs.',cap:'Target',it:[
         {k:'HP',t:'Starting HP around 26,000',d:'Every 1,000 HP above 16,000 becomes +80 DEF for the team, up to 800. Beta figure.'},{k:'1',t:'Chain, Assist, Basic, and Dodge at 1',d:'Only level them if you have everything else'}]}
     ]
+  },
+  panyinhu:{
+    key:'panyinhu-roteiro-v1',
+    seals:'Defense Seals (Basic, Advanced, Defender)',
+    names:{sb:'Basic Defense Seal',sa:'Advanced Defense Seal',st:'Defender Seal',b:'Basic Physical Chip',a:'Advanced Physical Chip',s:'Specialized Physical Chip'},
+    plan:[
+      {promo:[10,20,30],core:'ABC',sk:[['ex',2,7],['chain',2,7]]},
+      {promo:[40,50],core:'DEF',sk:[['ex',8,12],['chain',8,12]]},
+      {promo:[],core:'',sk:[['assist',2,9]]}
+    ],
+    rows:[
+      {id:'core',nm:'Core Skill',sub:'Levels A to F',tgt:'F',why:'Raises his ATK and the Sheer Force buff he passes to the team.'},
+      {id:'ex',nm:'Special Attack',sub:'EX Mountainous Pulse Strike',tgt:12,why:'His EX hands the buff to the next agent through a Quick Assist, and it is the skill he uses most.'},
+      {id:'chain',nm:'Chain Attack',sub:'Includes the Ultimate',tgt:12,why:'Chains can also hand off his buff, so this comes right after Special.'},
+      {id:'assist',nm:'Assist',sub:'Defensive and evasive',tgt:9,opt:11,why:'Adds damage and Daze when he swaps back in to reapply his buff.'},
+      {id:'basic',nm:'Basic Attack',sub:'Off rotation',tgt:1,why:'He spends little time on the field.'},
+      {id:'dodge',nm:'Dodge',sub:'Off rotation',tgt:1,why:'His other tools keep him safe.'}
+    ],
+    ph:[
+      {t:'Power up the kit',rng:'Phase 1, Lv 1 to 40',p:'A cheap phase: up to level 7, skills only need Basic and Advanced chips.',cap:'Agent level',it:[
+        {k:'10',pr:10},{k:'15',t:'Core A and skills to 3',d:'Special and Chain'},{k:'20',pr:20},{k:'25',t:'Core B and skills to 5',d:'Same two'},{k:'30',pr:30},{k:'35',t:'Core C and skills to 7',d:'Same two'}]},
+      {t:'Full buff',rng:'Phase 2, Lv 40 to 60',p:'Core D to F and both buff skills to 12. This is where the weekly boss and the Hamster Cage Passes come in.',cap:'Agent level',it:[
+        {k:'40',pr:40},{k:'45',t:'Core D, Special and Chain to 9',d:'First weekly boss drops'},{k:'50',pr:50},{k:'55',t:'Core E, Special and Chain to 11'},{k:'60',t:'Core F, Special and Chain to 12',d:'Uses 2 Hamster Cage Passes'},{k:'W',t:'W-Engine to 60, alongside him',d:'Tremor Trigram Vessel is his best option'}]},
+      {t:'Finishing touches',rng:'Phase 3, at Lv 60',p:'With him built, spend whatever is left.',cap:'Target',it:[
+        {k:'9',t:'Assist to 9',d:'Go to 11 if you swap him in often. Up to level 11, no skill costs a Hamster Cage Pass.'},{k:'ATK',t:'Initial ATK near 3,000',d:'18% of his initial ATK becomes Sheer Force for the next agent, capped at 540.'},{k:'1',t:'Basic Attack and Dodge stay at 1',d:'He spends little time on the field'}]}
+    ]
   }
 };
 
@@ -504,24 +659,53 @@ const render=cid=>{
     return '<p class="bagt">Phase cost</p><ul class="bag">'+items.map(x=>`<li><span class="r ${RAR[x]}"></span><span class="q">${x==='d'?k(b[x]):'×'+n(b[x])}</span><span>${NAME[x]}</span></li>`).join('')+'</ul>';
   };
   const phEl=document.getElementById('phases-'+cid);
-  phEl.innerHTML=c.ph.map((ph,i)=>`<article class="phase f${i+1}"><div class="ph-head"><div class="ph-top"><span class="ph-n" aria-hidden="true">${i+1}</span><div><h3>${ph.t}</h3><span class="rng">${ph.rng}</span></div></div><p class="ph-d">${ph.p}</p><div><div class="prog" aria-hidden="true"><i></i></div><p class="cnt" aria-live="polite"></p></div></div><p class="cap">${ph.cap}</p><ul class="list">${ph.it.map((it,j)=>{const sid=`f${i+1}-${j}`;const dom=`${cid}-${sid}`;const t=it.pr?'Promote':it.t;const d=it.pr?promoText(it.pr):(it.d||'');return `<li class="item"><label for="${dom}"><input type="checkbox" id="${dom}" data-id="${sid}"><span class="k">${it.k}</span><span class="t"><span>${t}</span>${d?`<span class="d">${d}</span>`:''}</span></label></li>`}).join('')}</ul>${bagHTML(phaseCost[i])}</article>`).join('');
+  phEl.classList.add('noanim');
+  phEl.innerHTML=c.ph.map((ph,i)=>`<article class="phase f${i+1}"><div class="ph-head"><div class="ph-top"><span class="ph-n" aria-hidden="true">${i+1}</span><div><h3><span>${ph.t}</span><span class="done-badge" aria-hidden="true"></span></h3><span class="rng">${ph.rng}</span></div></div><p class="ph-d">${ph.p}</p><div class="ph-prog"><div class="prog" aria-hidden="true"><i></i></div><p class="cnt" aria-live="polite"></p></div><button class="btn ph-tog" type="button" aria-expanded="false" aria-label="Show steps">Show<span class="tx"> steps</span></button></div><div class="ph-body"><div class="ph-in"><p class="cap">${ph.cap}</p><ul class="list">${ph.it.map((it,j)=>{const sid=`f${i+1}-${j}`;const dom=`${cid}-${sid}`;const t=it.pr?'Promote':it.t;const d=it.pr?promoText(it.pr):(it.d||'');return `<li class="item"><label for="${dom}"><input type="checkbox" id="${dom}" data-id="${sid}"><span class="k${it.k.length>2?' kx':''}">${it.k}</span><span class="t"><span>${t}</span>${d?`<span class="d">${d}</span>`:''}</span></label></li>`}).join('')}</ul>${bagHTML(phaseCost[i])}</div></div></article>`).join('');
 
   let done=new Set();
   try{done=new Set(JSON.parse(localStorage.getItem(c.key)||'[]'))}catch(e){}
   const save=()=>{try{localStorage.setItem(c.key,JSON.stringify([...done]))}catch(e){}};
   const boxes=[...phEl.querySelectorAll('input')];
-  const sync=()=>{
+  const tab=document.getElementById('t-'+cid);
+  const chip=document.getElementById('done-'+cid);
+  const setOpen=(a,open)=>{
+    a.classList.toggle('open',open);
+    const tog=a.querySelector('.ph-tog');
+    tog.setAttribute('aria-expanded',String(open));
+    tog.innerHTML=(open?'Hide':'Show')+'<span class="tx"> steps</span>';
+    tog.setAttribute('aria-label',open?'Hide steps':'Show steps');
+    a.querySelector('.ph-body').inert=a.classList.contains('complete')&&!open;
+  };
+  const setComplete=(a,complete)=>{
+    a.classList.toggle('complete',complete);
+    setOpen(a,false);
+  };
+  const timers=new Map();
+  const sync=animate=>{
+    let all=true;
     phEl.querySelectorAll('.phase').forEach(a=>{
       const bx=[...a.querySelectorAll('input')];
       const cnt=bx.filter(b=>b.checked).length;
+      const complete=cnt===bx.length;
+      if(!complete)all=false;
       a.querySelector('.prog i').style.width=(cnt/bx.length*100)+'%';
-      a.querySelector('.cnt').textContent=cnt===bx.length?'Phase complete':`${cnt} of ${bx.length} done`;
+      a.querySelector('.cnt').textContent=complete?'Phase complete':`${cnt} of ${bx.length} done`;
       bx.forEach(b=>b.closest('.item').classList.toggle('done',b.checked));
+      clearTimeout(timers.get(a));
+      if(complete===a.classList.contains('complete'))return;
+      if(complete&&animate&&!reduce)timers.set(a,setTimeout(()=>setComplete(a,true),450));
+      else setComplete(a,complete);
     });
+    tab.classList.toggle('is-done',all);
+    tab.setAttribute('aria-label',tab.dataset.label+(all?', roadmap complete':''));
+    chip.hidden=!all;
   };
+  phEl.querySelectorAll('.phase').forEach(a=>{
+    a.querySelector('.ph-tog').addEventListener('click',()=>setOpen(a,!a.classList.contains('open')));
+  });
   boxes.forEach(b=>{
     b.checked=done.has(b.dataset.id);
-    b.addEventListener('change',()=>{if(b.checked)done.add(b.dataset.id);else done.delete(b.dataset.id);save();sync()});
+    b.addEventListener('change',()=>{if(b.checked)done.add(b.dataset.id);else done.delete(b.dataset.id);save();sync(true)});
   });
   const reset=document.getElementById('reset-'+cid);
   let undo=null,timer=0;
@@ -529,9 +713,10 @@ const render=cid=>{
     if(undo){done=new Set(undo);undo=null;clearTimeout(timer);reset.textContent='Clear checks'}
     else{undo=[...done];done.clear();reset.textContent='Undo';timer=setTimeout(()=>{undo=null;reset.textContent='Clear checks'},8000)}
     boxes.forEach(b=>b.checked=done.has(b.dataset.id));
-    save();sync();
+    save();sync(false);
   });
-  sync();
+  sync(false);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>phEl.classList.remove('noanim')));
 
   const fixed=[
     [c.seals,`${plan.sb}/${plan.sa}/${plan.st}`,`${max.sb}/${max.sa}/${max.st}`],
@@ -591,7 +776,11 @@ document.getElementById('bk-apply').addEventListener('click',()=>{
   try{if(v.startsWith('RTR1-'))data=JSON.parse(atob(v.slice(5)))}catch(e){data=null}
   if(!data||typeof data!=='object'){bkMsg.textContent="That code isn't from this roadmap. Copy it again in the old app.";return}
   try{
-    for(const cid of Object.keys(CH)){const list=Array.isArray(data[cid])?data[cid].filter(x=>typeof x==='string'&&okId.test(x)):[];localStorage.setItem(CH[cid].key,JSON.stringify(list))}
+    for(const cid of Object.keys(CH)){
+      if(!Array.isArray(data[cid]))continue;
+      const list=data[cid].filter(x=>typeof x==='string'&&okId.test(x));
+      localStorage.setItem(CH[cid].key,JSON.stringify(list));
+    }
   }catch(e){bkMsg.textContent="This browser didn't allow saving your checks.";return}
   bkMsg.textContent='Progress restored.';
   setTimeout(()=>location.reload(),600);

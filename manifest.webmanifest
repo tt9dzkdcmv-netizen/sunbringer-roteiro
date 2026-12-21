@@ -1,7 +1,7 @@
 {
-  "name": "Sunbringer and Robin Roadmaps",
+  "name": "ZZZ Agent Roadmaps",
   "short_name": "Roadmaps",
-  "description": "Level and skill roadmaps for Sunbringer and Robin, with an offline checklist.",
+  "description": "Level and skill roadmaps for Sunbringer, Robin, and Pan Yinhu, with an offline checklist.",
   "lang": "en-US",
   "start_url": "./",
   "scope": "./",
