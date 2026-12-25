@@ -141,6 +141,16 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--lime);outline-offset:
 .phase.complete.open .ph-head{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
 .noanim .ph-body{transition:none}
 .k.kx{font-size:26px}
+.mind{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px}
+.mind-l{font-weight:700;font-size:15px}
+.seg-ctl{position:relative;display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg-ctl input{position:absolute;left:0;top:0;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.seg-ctl label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#1b1b1b;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
+.seg-ctl label:hover{border-color:var(--lime)}
+.seg-ctl input:checked+label{background:var(--lime);border-color:var(--lime);color:#000}
+.seg-ctl input:focus-visible+label{outline:3px solid var(--lime);outline-offset:3px}
+.bon{background:var(--ink);box-shadow:none}
+.sechead .mnote{color:var(--ink)}
 .q{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .r{flex:none;width:22px;height:22px;border-radius:4px;transform:skewX(-10deg)}
 .r0{background:#f1d35a}
@@ -235,7 +245,7 @@ a,button,label{touch-action:manipulation}
           <span class="chip done" id="done-sunbringer" hidden><span><span class="done-badge" aria-hidden="true"></span>Roadmap complete</span></span>
         </div>
         <h1>Sunbringer: level and skill roadmap</h1>
-        <p class="lede">Core to F, and Special, Chain, and Basic to 12. Assist stops at 9 and Dodge stays at 1, so the plan uses 3 Hamster Cage Passes instead of 5.</p>
+        <p class="lede">Core to F, and Special, Chain, and Basic to <span class="lv" data-lv="12">12</span>. Assist stops at <span class="lv" data-lv="9">9</span> and Dodge stays at <span class="lv" data-lv="1">1</span>, so the plan uses 3 Hamster Cage Passes instead of 5.</p>
       </div>
       <nav class="tabs" aria-label="Sunbringer sections">
         <a href="#sunbringer-goals"><b>Goals</b><small>How far to level each skill</small></a>
@@ -256,11 +266,20 @@ a,button,label{touch-action:manipulation}
             <li><span class="sw p3"></span>Phase 3</li>
             <li><span class="sw opt"></span>Optional</li>
             <li><span class="sw base"></span>Starting level</li>
+            <li class="lg-bon"><span class="sw bon"></span>Mindscape bonus</li>
             <li><span class="dia"></span>Uses 1 Hamster Cage Pass</li>
           </ul>
         </div>
+        <div class="mind" role="radiogroup" aria-label="Mindscape for Sunbringer">
+          <span class="mind-l">Mindscape</span>
+          <span class="seg-ctl">
+            <input type="radio" name="mind-sunbringer" id="mind-sunbringer-0" value="0"><label for="mind-sunbringer-0">M0–M2</label>
+            <input type="radio" name="mind-sunbringer" id="mind-sunbringer-2" value="2"><label for="mind-sunbringer-2">M3–M4</label>
+            <input type="radio" name="mind-sunbringer" id="mind-sunbringer-4" value="4"><label for="mind-sunbringer-4">M5–M6</label>
+          </span>
+        </div>
         <div class="board" id="board-sunbringer" role="list"></div>
-        <p class="note">Guides agree on Core first and Special right after. The order of Chain and Basic varies from guide to guide, and the difference is small.</p>
+        <p class="note">Guides agree on Core first and Special right after. The order of Chain and Basic varies from guide to guide, and the difference is small. Mindscapes 3 and 5 each add 2 free levels to every skill except Core. Pick yours above and the levels on this page match the game.</p>
       </div>
     </section>
     <section id="sunbringer-roadmap" class="band">
@@ -269,6 +288,7 @@ a,button,label{touch-action:manipulation}
           <div>
             <h2>Three phases, paced by her level</h2>
             <p>Promotions happen at levels 10, 20, 30, 40, and 50. Each Core letter and each new skill cap unlocks at levels 15, 25, 35, 45, 55, and 60. Check off what you've done: it's saved on your iPhone, even offline.</p>
+            <p class="mnote" id="mnote-sunbringer" hidden></p>
           </div>
           <button class="btn" id="reset-sunbringer" type="button">Clear checks</button>
         </div>
@@ -330,7 +350,7 @@ a,button,label{touch-action:manipulation}
           <span class="chip done" id="done-robin" hidden><span><span class="done-badge" aria-hidden="true"></span>Roadmap complete</span></span>
         </div>
         <h1>Robin: level and skill roadmap</h1>
-        <p class="lede">Core to F and Special to 12. Chain, Assist, Basic, and Dodge stay at 1, so the plan uses just 1 Hamster Cage Pass instead of 5.</p>
+        <p class="lede">Core to F and Special to <span class="lv" data-lv="12">12</span>. Chain, Assist, Basic, and Dodge stay at <span class="lv" data-lv="1">1</span>, so the plan uses just 1 Hamster Cage Pass instead of 5.</p>
       </div>
       <nav class="tabs" aria-label="Robin sections">
         <a href="#robin-goals"><b>Goals</b><small>How far to level each skill</small></a>
@@ -349,11 +369,20 @@ a,button,label{touch-action:manipulation}
             <li><span class="sw p1"></span>Phase 1</li>
             <li><span class="sw p2"></span>Phase 2</li>
             <li><span class="sw base"></span>Starting level</li>
+            <li class="lg-bon"><span class="sw bon"></span>Mindscape bonus</li>
             <li><span class="dia"></span>Uses 1 Hamster Cage Pass</li>
           </ul>
         </div>
+        <div class="mind" role="radiogroup" aria-label="Mindscape for Robin">
+          <span class="mind-l">Mindscape</span>
+          <span class="seg-ctl">
+            <input type="radio" name="mind-robin" id="mind-robin-0" value="0"><label for="mind-robin-0">M0–M2</label>
+            <input type="radio" name="mind-robin" id="mind-robin-2" value="2"><label for="mind-robin-2">M3–M4</label>
+            <input type="radio" name="mind-robin" id="mind-robin-4" value="4"><label for="mind-robin-4">M5–M6</label>
+          </span>
+        </div>
         <div class="board" id="board-robin" role="list"></div>
-        <p class="note">Guides agree on Core and Special at the top. Some put Assist or Chain third, but only level them if you have materials to spare.</p>
+        <p class="note">Guides agree on Core and Special at the top. Some put Assist or Chain third, but only level them if you have materials to spare. Mindscapes 3 and 5 each add 2 free levels to every skill except Core. Pick yours above and the levels on this page match the game.</p>
       </div>
     </section>
     <section id="robin-roadmap" class="band">
@@ -362,6 +391,7 @@ a,button,label{touch-action:manipulation}
           <div>
             <h2>Two level phases and a finish</h2>
             <p>Promotions happen at levels 10, 20, 30, 40, and 50. Each Core letter and each new skill cap unlocks at levels 15, 25, 35, 45, 55, and 60. Check off what you've done: it's saved on your iPhone, even offline.</p>
+            <p class="mnote" id="mnote-robin" hidden></p>
           </div>
           <button class="btn" id="reset-robin" type="button">Clear checks</button>
         </div>
@@ -424,7 +454,7 @@ a,button,label{touch-action:manipulation}
           <span class="chip done" id="done-panyinhu" hidden><span><span class="done-badge" aria-hidden="true"></span>Roadmap complete</span></span>
         </div>
         <h1>Pan Yinhu: level and skill roadmap</h1>
-        <p class="lede">Core to F, and Special and Chain to 12. Assist stops at 9, and Basic and Dodge stay at 1, so the plan uses 2 Hamster Cage Passes instead of 5.</p>
+        <p class="lede">Core to F, and Special and Chain to <span class="lv" data-lv="12">12</span>. Assist stops at <span class="lv" data-lv="9">9</span>, and Basic and Dodge stay at <span class="lv" data-lv="1">1</span>, so the plan uses 2 Hamster Cage Passes instead of 5.</p>
       </div>
       <nav class="tabs" aria-label="Pan Yinhu sections">
         <a href="#panyinhu-goals"><b>Goals</b><small>How far to level each skill</small></a>
@@ -445,11 +475,20 @@ a,button,label{touch-action:manipulation}
             <li><span class="sw p3"></span>Phase 3</li>
             <li><span class="sw opt"></span>Optional</li>
             <li><span class="sw base"></span>Starting level</li>
+            <li class="lg-bon"><span class="sw bon"></span>Mindscape bonus</li>
             <li><span class="dia"></span>Uses 1 Hamster Cage Pass</li>
           </ul>
         </div>
+        <div class="mind" role="radiogroup" aria-label="Mindscape for Pan Yinhu">
+          <span class="mind-l">Mindscape</span>
+          <span class="seg-ctl">
+            <input type="radio" name="mind-panyinhu" id="mind-panyinhu-0" value="0"><label for="mind-panyinhu-0">M0–M2</label>
+            <input type="radio" name="mind-panyinhu" id="mind-panyinhu-2" value="2"><label for="mind-panyinhu-2">M3–M4</label>
+            <input type="radio" name="mind-panyinhu" id="mind-panyinhu-4" value="4"><label for="mind-panyinhu-4">M5–M6</label>
+          </span>
+        </div>
         <div class="board" id="board-panyinhu" role="list"></div>
-        <p class="note">Guides agree on Core first. Special and Chain trade places from guide to guide, and Assist comes right after them.</p>
+        <p class="note">Guides agree on Core first. Special and Chain trade places from guide to guide, and Assist comes right after them. Mindscapes 3 and 5 each add 2 free levels to every skill except Core. Pick yours above and the levels on this page match the game.</p>
       </div>
     </section>
     <section id="panyinhu-roadmap" class="band">
@@ -458,6 +497,7 @@ a,button,label{touch-action:manipulation}
           <div>
             <h2>Three phases, paced by his level</h2>
             <p>Promotions happen at levels 10, 20, 30, 40, and 50. Each Core letter and each new skill cap unlocks at levels 15, 25, 35, 45, 55, and 60. Check off what you've done: it's saved on your iPhone, even offline.</p>
+            <p class="mnote" id="mnote-panyinhu" hidden></p>
           </div>
           <button class="btn" id="reset-panyinhu" type="button">Clear checks</button>
         </div>
@@ -497,8 +537,8 @@ a,button,label{touch-action:manipulation}
       <h2>Pan Yinhu sources</h2>
       <ul class="src">
         <li><a href="https://game8.co/games/Zenless-Zone-Zero/archives/517115">Game8: Pan Yinhu build</a><span>Skill order and what his buffs scale with</span></li>
-        <li><a href="https://www.icy-veins.com/zenless-zone-zero/pan-yinhu-guide-best-builds">Icy Veins: Pan Yinhu guide</a><span>Core first for a bigger Sheer Force boost</span></li>
-        <li><a href="https://www.prydwen.gg/zenless/characters/pan-yinhu">Prydwen: Pan Yinhu</a><span>How his EX passes Meridian Flow to the next agent</span></li>
+        <li><a href="https://www.icy-veins.com/zenless-zone-zero/pan-yinhu-guide-best-builds">Icy Veins: Pan Yinhu guide</a><span>Core first, and his Sheer Force cap at M6</span></li>
+        <li><a href="https://www.prydwen.gg/zenless/characters/pan-yinhu">Prydwen: Pan Yinhu</a><span>How his EX passes Meridian Flow, and the skill levels from M3 and M5</span></li>
         <li><a href="https://esports.gg/guides/zenless-zone-zero-zzz/farm-for-pan-yinhus-materials-zenless-zone-zero/">esports.gg: Pan Yinhu materials</a><span>Defense Seals, Physical Chips, and Core costs</span></li>
         <li><a href="https://gurugamer.com/mobile-games/zenless-zone-zero-pan-yinhu-build-guide-24871/amp">Gurugamer: Pan Yinhu build</a><span>ATK target for the Sheer Force cap</span></li>
         <li><a href="https://zenless-zone-zero.fandom.com/wiki/Soldier_11">ZZZ Wiki (Fandom)</a><span>Agent levels that unlock skills and Core</span></li>
@@ -511,7 +551,7 @@ a,button,label{touch-action:manipulation}
   <div class="wrap">
     <section class="panel backup" aria-labelledby="bk-title">
       <h3 id="bk-title">Move your checks somewhere else</h3>
-      <p>To reinstall the app or switch devices, copy the code with every agent's checks and paste it into the new app.</p>
+      <p>To reinstall the app or switch devices, copy the code with every agent's checks and Mindscape, then paste it into the new app.</p>
       <div class="bk-row">
         <button class="btn" id="bk-copy" type="button">Copy progress</button>
         <input id="bk-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the code here" aria-label="Progress code">
@@ -519,7 +559,7 @@ a,button,label{touch-action:manipulation}
       </div>
       <p class="bk-msg" id="bk-msg" role="status"></p>
     </section>
-    <p class="fine">Updated December 21, 2026. Promotion and Core costs for Sunbringer and Robin, and Robin's HP target, come from beta data and may change. Fan guide, not affiliated with HoYoverse.</p>
+    <p class="fine">Updated December 25, 2026. Promotion and Core costs for Sunbringer and Robin, and Robin's HP target, come from beta data and may change. Fan guide, not affiliated with HoYoverse.</p>
   </div>
 </footer>
 
@@ -544,9 +584,12 @@ Object.values(PROMO).forEach(c=>add(max,c));
 Object.values(CORE).forEach(c=>add(max,c));
 for(let i=0;i<5;i++)for(let L=2;L<=12;L++)add(max,SK[L]);
 
+const MIND_OK=['0','2','4'];
+const getMind=cid=>{try{const v=localStorage.getItem('roteiro-mind-'+cid);if(MIND_OK.includes(v))return +v}catch(e){}return CH[cid].mind||0};
 const CH={
   sunbringer:{
     key:'sunbringer-roteiro-v1',
+    mind:0,
     seals:'Armorer Seals (Basic, Advanced, Bladebearer)',
     names:{sb:'Basic Armorer Seal',sa:'Advanced Armorer Seal',st:'Bladebearer Seal',b:'Basic Burn Chip',a:'Advanced Burn Chip',s:'Specialized Burn Chip'},
     plan:[
@@ -563,16 +606,17 @@ const CH={
       {id:'dodge',nm:'Dodge',sub:'Counterattack',tgt:1,why:'No need to level it.'}
     ],
     ph:[
-      {t:'Power up the kit',rng:'Phase 1, Lv 1 to 40',p:'A cheap phase: up to level 7, skills only need Basic and Advanced chips.',cap:'Agent level',it:[
-        {k:'10',pr:10},{k:'15',t:'Core A and skills to 3',d:'Special, Chain, and Basic'},{k:'20',pr:20},{k:'25',t:'Core B and skills to 5',d:'Same three'},{k:'30',pr:30},{k:'35',t:'Core C and skills to 7',d:'Same three'}]},
-      {t:'Power spike',rng:'Phase 2, Lv 40 to 60',p:'Core D to F and her two main skills to 12. This is where the weekly boss and the first Hamster Cage Passes come in.',cap:'Agent level',it:[
-        {k:'40',pr:40},{k:'45',t:'Core D, Special and Chain to 9',d:'First weekly boss drops'},{k:'50',pr:50},{k:'55',t:'Core E, Special and Chain to 11'},{k:'60',t:'Core F, Special and Chain to 12',d:'Uses 2 Hamster Cage Passes'},{k:'W',t:'W-Engine to 60, alongside her',d:'4, 32, and 30 Armorer components and 400,000 Dennies, not counted in the phase cost'}]},
+      {t:'Power up the kit',rng:'Phase 1, Lv 1 to 40',p:'A cheap phase: up to level {7}, skills only need Basic and Advanced chips.',cap:'Agent level',it:[
+        {k:'10',pr:10},{k:'15',t:'Core A and skills to {3}',d:'Special, Chain, and Basic'},{k:'20',pr:20},{k:'25',t:'Core B and skills to {5}',d:'Same three'},{k:'30',pr:30},{k:'35',t:'Core C and skills to {7}',d:'Same three'}]},
+      {t:'Power spike',rng:'Phase 2, Lv 40 to 60',p:'Core D to F and her two main skills to {12}. This is where the weekly boss and the first Hamster Cage Passes come in.',cap:'Agent level',it:[
+        {k:'40',pr:40},{k:'45',t:'Core D, Special and Chain to {9}',d:'First weekly boss drops'},{k:'50',pr:50},{k:'55',t:'Core E, Special and Chain to {11}'},{k:'60',t:'Core F, Special and Chain to {12}',d:'Uses 2 Hamster Cage Passes'},{k:'W',t:'W-Engine to 60, alongside her',d:'4, 32, and 30 Armorer components and 400,000 Dennies, not counted in the phase cost'}]},
       {t:'Finishing touches',rng:'Phase 3, at Lv 60',p:'With her built, spend whatever is left.',cap:'Skill target',it:[
-        {k:'12',t:'Basic Attack from 8 to 12',d:'Uses the third Hamster Cage Pass'},{k:'9',t:'Assist to 9',d:'Go to 11 if you parry a lot. Up to level 11, no skill costs a Hamster Cage Pass.'},{k:'1',t:'Dodge stays at 1',d:'Only level it if you have everything else'}]}
+        {k:'{12}',t:'Basic Attack from {8} to {12}',d:'Uses the third Hamster Cage Pass'},{k:'{9}',t:'Assist to {9}',d:'Go to {11} if you parry a lot. Up to level {11}, no skill costs a Hamster Cage Pass.'},{k:'{1}',t:'Dodge stays at {1}',d:'Only level it if you have everything else'}]}
     ]
   },
   robin:{
     key:'robin-roteiro-v1',
+    mind:0,
     seals:'Defense Seals (Basic, Advanced, Defender)',
     names:{sb:'Basic Defense Seal',sa:'Advanced Defense Seal',st:'Defender Seal',b:'Basic Ether Chip',a:'Advanced Ether Chip',s:'Specialized Ether Chip'},
     plan:[
@@ -590,15 +634,16 @@ const CH={
     ],
     ph:[
       {t:'Power up the kit',rng:'Phase 1, Lv 1 to 40',p:'The 3.4 login gift includes materials to reach level 40 and a Drive Disc set, so much of this phase is free.',cap:'Agent level',it:[
-        {k:'10',pr:10},{k:'15',t:'Core A and Special to 3'},{k:'20',pr:20},{k:'25',t:'Core B and Special to 5'},{k:'30',pr:30},{k:'35',t:'Core C and Special to 7'}]},
-      {t:'Max buffs',rng:'Phase 2, Lv 40 to 60',p:'Core D to F and Special to 12, the two skills that make Robin work.',cap:'Agent level',it:[
-        {k:'40',pr:40},{k:'45',t:'Core D and Special to 9',d:'First weekly boss drops'},{k:'50',pr:50},{k:'55',t:'Core E and Special to 11'},{k:'60',t:'Core F and Special to 12',d:"Uses the plan's only Hamster Cage Pass"},{k:'W',t:'W-Engine to 60, alongside her',d:'4, 32, and 30 Defense components and 400,000 Dennies, not counted in the phase cost'}]},
+        {k:'10',pr:10},{k:'15',t:'Core A and Special to {3}'},{k:'20',pr:20},{k:'25',t:'Core B and Special to {5}'},{k:'30',pr:30},{k:'35',t:'Core C and Special to {7}'}]},
+      {t:'Max buffs',rng:'Phase 2, Lv 40 to 60',p:'Core D to F and Special to {12}, the two skills that make Robin work.',cap:'Agent level',it:[
+        {k:'40',pr:40},{k:'45',t:'Core D and Special to {9}',d:'First weekly boss drops'},{k:'50',pr:50},{k:'55',t:'Core E and Special to {11}'},{k:'60',t:'Core F and Special to {12}',d:"Uses the plan's only Hamster Cage Pass"},{k:'W',t:'W-Engine to 60, alongside her',d:'4, 32, and 30 Defense components and 400,000 Dennies, not counted in the phase cost'}]},
       {t:'Finishing touches',rng:'Phase 3, at Lv 60',p:'From here on, the investment goes into Drive Discs.',cap:'Target',it:[
-        {k:'HP',t:'Starting HP around 26,000',d:'Every 1,000 HP above 16,000 becomes +80 DEF for the team, up to 800. Beta figure.'},{k:'1',t:'Chain, Assist, Basic, and Dodge at 1',d:'Only level them if you have everything else'}]}
+        {k:'HP',t:'Starting HP around 26,000',d:'Every 1,000 HP above 16,000 becomes +80 DEF for the team, up to 800. Beta figure.'},{k:'{1}',t:'Chain, Assist, Basic, and Dodge at {1}',d:'Only level them if you have everything else'}]}
     ]
   },
   panyinhu:{
     key:'panyinhu-roteiro-v1',
+    mind:4,
     seals:'Defense Seals (Basic, Advanced, Defender)',
     names:{sb:'Basic Defense Seal',sa:'Advanced Defense Seal',st:'Defender Seal',b:'Basic Physical Chip',a:'Advanced Physical Chip',s:'Specialized Physical Chip'},
     plan:[
@@ -615,12 +660,12 @@ const CH={
       {id:'dodge',nm:'Dodge',sub:'Off rotation',tgt:1,why:'His other tools keep him safe.'}
     ],
     ph:[
-      {t:'Power up the kit',rng:'Phase 1, Lv 1 to 40',p:'A cheap phase: up to level 7, skills only need Basic and Advanced chips.',cap:'Agent level',it:[
-        {k:'10',pr:10},{k:'15',t:'Core A and skills to 3',d:'Special and Chain'},{k:'20',pr:20},{k:'25',t:'Core B and skills to 5',d:'Same two'},{k:'30',pr:30},{k:'35',t:'Core C and skills to 7',d:'Same two'}]},
-      {t:'Full buff',rng:'Phase 2, Lv 40 to 60',p:'Core D to F and both buff skills to 12. This is where the weekly boss and the Hamster Cage Passes come in.',cap:'Agent level',it:[
-        {k:'40',pr:40},{k:'45',t:'Core D, Special and Chain to 9',d:'First weekly boss drops'},{k:'50',pr:50},{k:'55',t:'Core E, Special and Chain to 11'},{k:'60',t:'Core F, Special and Chain to 12',d:'Uses 2 Hamster Cage Passes'},{k:'W',t:'W-Engine to 60, alongside him',d:'Tremor Trigram Vessel is his best option'}]},
+      {t:'Power up the kit',rng:'Phase 1, Lv 1 to 40',p:'A cheap phase: up to level {7}, skills only need Basic and Advanced chips.',cap:'Agent level',it:[
+        {k:'10',pr:10},{k:'15',t:'Core A and skills to {3}',d:'Special and Chain'},{k:'20',pr:20},{k:'25',t:'Core B and skills to {5}',d:'Same two'},{k:'30',pr:30},{k:'35',t:'Core C and skills to {7}',d:'Same two'}]},
+      {t:'Full buff',rng:'Phase 2, Lv 40 to 60',p:'Core D to F and both buff skills to {12}. This is where the weekly boss and the Hamster Cage Passes come in.',cap:'Agent level',it:[
+        {k:'40',pr:40},{k:'45',t:'Core D, Special and Chain to {9}',d:'First weekly boss drops'},{k:'50',pr:50},{k:'55',t:'Core E, Special and Chain to {11}'},{k:'60',t:'Core F, Special and Chain to {12}',d:'Uses 2 Hamster Cage Passes'},{k:'W',t:'W-Engine to 60, alongside him',d:'Tremor Trigram Vessel is his best option'}]},
       {t:'Finishing touches',rng:'Phase 3, at Lv 60',p:'With him built, spend whatever is left.',cap:'Target',it:[
-        {k:'9',t:'Assist to 9',d:'Go to 11 if you swap him in often. Up to level 11, no skill costs a Hamster Cage Pass.'},{k:'ATK',t:'Initial ATK near 3,000',d:'18% of his initial ATK becomes Sheer Force for the next agent, capped at 540.'},{k:'1',t:'Basic Attack and Dodge stay at 1',d:'He spends little time on the field'}]}
+        {k:'{9}',t:'Assist to {9}',d:'Go to {11} if you swap him in often. Up to level {11}, no skill costs a Hamster Cage Pass.'},{k:'ATK',t:'Initial ATK near 3,000',d:'18% of his initial ATK becomes Sheer Force for the next agent, capped at 540. At M6 it rises to 24%, capped at 720, so the target stays the same.'},{k:'{1}',t:'Basic Attack and Dodge stay at {1}',d:'He spends little time on the field'}]}
     ]
   }
 };
@@ -631,26 +676,54 @@ const render=cid=>{
   const phaseCost=c.plan.map(cost);
   const plan=phaseCost.reduce((t,b)=>add(t,b),{});
   const phaseOf=(id,L)=>{for(let i=0;i<c.plan.length;i++){for(const [sid,a,b] of c.plan[i].sk){if(sid===id&&L>=a&&L<=b)return i+1}}return 0};
-  let idx=0;
-  const segs=r=>{
-    if(r.id==='core')return [...'ABCDEF'].map(ch=>{const ph=c.plan.findIndex(p=>p.core.includes(ch))+1;return `<span class="seg p${ph} on" style="--i:${idx++}"><b>${ch}</b></span>`}).join('');
-    let out='';
-    for(let L=1;L<=12;L++){
-      const ph=phaseOf(r.id,L);
-      const cls=L===1?'base':ph?'p'+ph:(r.opt&&L<=r.opt?'opt':'');
-      const on=cls?' on':'';
-      const h=L===12&&ph?' h':'';
-      out+=`<span class="seg ${cls}${on}${h}"${on?` style="--i:${idx++}"`:''}><i>${L}</i></span>`;
-    }
-    return out;
+  const pane=document.getElementById('p-'+cid);
+  let bonus=getMind(cid);
+  const lvHTML=str=>String(str).replace(/\{(\d+)\}/g,(m,x)=>`<span class="lv" data-lv="${x}">${+x+bonus}</span>`);
+  const mnote=document.getElementById('mnote-'+cid);
+  const drawBoard=()=>{
+    let idx=0;
+    const segs=r=>{
+      if(r.id==='core')return [...'ABCDEF'].map(ch=>{const ph=c.plan.findIndex(p=>p.core.includes(ch))+1;return `<span class="seg p${ph} on" style="--i:${idx++}"><b>${ch}</b></span>`}).join('');
+      let out='';
+      for(let L=1;L<=12+bonus;L++){
+        const u=L-bonus;
+        let cls='',h='';
+        if(u<1)cls='bon';
+        else if(u===1)cls='base';
+        else if(u<=r.tgt){const ph=phaseOf(r.id,u);cls=ph?'p'+ph:'';if(u===12&&ph)h=' h'}
+        else if(r.opt&&u<=r.opt)cls='opt';
+        const on=cls?' on':'';
+        out+=`<span class="seg ${cls}${on}${h}"${on?` style="--i:${idx++}"`:''}><i>${L}</i></span>`;
+      }
+      return out;
+    };
+    const tgtHTML=r=>{
+      if(r.id==='core')return 'F';
+      const sm=[];
+      if(bonus)sm.push(`${r.tgt} + ${bonus}`);
+      if(r.opt)sm.push(`or ${r.opt+bonus}`);
+      return String(r.tgt+bonus)+sm.map(x=>`<small>${x}</small>`).join('');
+    };
+    const desc=r=>{
+      if(r.id==='core')return 'Target F: A to C in phase 1 and D to F in phase 2. Mindscapes do not change it.';
+      const parts=[];
+      c.plan.forEach((p,i)=>p.sk.forEach(([sid,a,b])=>{if(sid===r.id)parts.push(`levels ${a+bonus} to ${b+bonus} in phase ${i+1}`)}));
+      let t=`Target level ${r.tgt+bonus}`;
+      if(bonus)t+=`: ${r.tgt===1?'the starting level':'level '+r.tgt} plus ${bonus} from Mindscape`;
+      t+=parts.length?`. Upgrade ${parts.join(' and ')}`:'. No upgrades';
+      if(r.opt)t+=`. Optional up to ${r.opt+bonus}`;
+      return t+'.';
+    };
+    document.getElementById('board-'+cid).innerHTML=c.rows.map((r,i)=>`<div class="row" role="listitem"><div class="nm"><span class="pr" aria-hidden="true">${i+1}</span><div><strong>${r.nm}</strong><small>${r.sub}</small></div></div><div class="bar ${r.id==='core'?'c6':'c12'}"${r.id==='core'||!bonus?'':` style="grid-template-columns:repeat(${12+bonus},minmax(0,1fr))"`} aria-hidden="true">${segs(r)}</div><div class="tgt" aria-hidden="true">${tgtHTML(r)}</div><p class="why">${r.why}</p><span class="sr">${r.nm}. ${desc(r)}</span></div>`).join('');
+    pane.querySelectorAll('.lv').forEach(e=>{e.textContent=+e.dataset.lv+bonus});
+    pane.querySelectorAll('.lg-bon').forEach(e=>{e.hidden=!bonus});
+    mnote.hidden=!bonus;
+    mnote.textContent=bonus?`Skill levels include your Mindscape bonus of +${bonus}, so they match the game. Costs stay the same: Mindscape levels are free.`:'';
   };
-  const desc=r=>{
-    if(r.id==='core')return 'Target F: A to C in phase 1 and D to F in phase 2.';
-    const parts=[];
-    c.plan.forEach((p,i)=>p.sk.forEach(([sid,a,b])=>{if(sid===r.id)parts.push(`levels ${a} to ${b} in phase ${i+1}`)}));
-    return `Target ${r.tgt}`+(parts.length?': '+parts.join(' and '):', stays at the starting level')+(r.opt?`, optional up to ${r.opt}`:'')+'.';
-  };
-  document.getElementById('board-'+cid).innerHTML=c.rows.map((r,i)=>`<div class="row" role="listitem"><div class="nm"><span class="pr" aria-hidden="true">${i+1}</span><div><strong>${r.nm}</strong><small>${r.sub}</small></div></div><div class="bar ${r.id==='core'?'c6':'c12'}" aria-hidden="true">${segs(r)}</div><div class="tgt" aria-hidden="true">${r.tgt}${r.opt?`<small>or ${r.opt}</small>`:''}</div><p class="why">${r.why}</p><span class="sr">${desc(r)}</span></div>`).join('');
+  document.querySelectorAll(`input[name="mind-${cid}"]`).forEach(r=>{
+    r.checked=+r.value===bonus;
+    r.addEventListener('change',()=>{if(!r.checked)return;bonus=+r.value;try{localStorage.setItem('roteiro-mind-'+cid,String(bonus))}catch(e){}drawBoard()});
+  });
 
   const promoText=l=>{const p=PROMO[l];const key=Object.keys(p).find(x=>x!=='d');return `${p[key]} ${NAME[key]}s and ${kd(p.d)}`};
   const bagHTML=b=>{
@@ -660,7 +733,7 @@ const render=cid=>{
   };
   const phEl=document.getElementById('phases-'+cid);
   phEl.classList.add('noanim');
-  phEl.innerHTML=c.ph.map((ph,i)=>`<article class="phase f${i+1}"><div class="ph-head"><div class="ph-top"><span class="ph-n" aria-hidden="true">${i+1}</span><div><h3><span>${ph.t}</span><span class="done-badge" aria-hidden="true"></span></h3><span class="rng">${ph.rng}</span></div></div><p class="ph-d">${ph.p}</p><div class="ph-prog"><div class="prog" aria-hidden="true"><i></i></div><p class="cnt" aria-live="polite"></p></div><button class="btn ph-tog" type="button" aria-expanded="false" aria-label="Show steps">Show<span class="tx"> steps</span></button></div><div class="ph-body"><div class="ph-in"><p class="cap">${ph.cap}</p><ul class="list">${ph.it.map((it,j)=>{const sid=`f${i+1}-${j}`;const dom=`${cid}-${sid}`;const t=it.pr?'Promote':it.t;const d=it.pr?promoText(it.pr):(it.d||'');return `<li class="item"><label for="${dom}"><input type="checkbox" id="${dom}" data-id="${sid}"><span class="k${it.k.length>2?' kx':''}">${it.k}</span><span class="t"><span>${t}</span>${d?`<span class="d">${d}</span>`:''}</span></label></li>`}).join('')}</ul>${bagHTML(phaseCost[i])}</div></div></article>`).join('');
+  phEl.innerHTML=c.ph.map((ph,i)=>`<article class="phase f${i+1}"><div class="ph-head"><div class="ph-top"><span class="ph-n" aria-hidden="true">${i+1}</span><div><h3><span>${ph.t}</span><span class="done-badge" aria-hidden="true"></span></h3><span class="rng">${ph.rng}</span></div></div><p class="ph-d">${lvHTML(ph.p)}</p><div class="ph-prog"><div class="prog" aria-hidden="true"><i></i></div><p class="cnt" aria-live="polite"></p></div><button class="btn ph-tog" type="button" aria-expanded="false" aria-label="Show steps">Show<span class="tx"> steps</span></button></div><div class="ph-body"><div class="ph-in"><p class="cap">${ph.cap}</p><ul class="list">${ph.it.map((it,j)=>{const sid=`f${i+1}-${j}`;const dom=`${cid}-${sid}`;const t=it.pr?'Promote':lvHTML(it.t);const d=it.pr?promoText(it.pr):lvHTML(it.d||'');return `<li class="item"><label for="${dom}"><input type="checkbox" id="${dom}" data-id="${sid}"><span class="k${it.k.replace(/[{}]/g,'').length>2?' kx':''}">${lvHTML(it.k)}</span><span class="t"><span>${t}</span>${d?`<span class="d">${d}</span>`:''}</span></label></li>`}).join('')}</ul>${bagHTML(phaseCost[i])}</div></div></article>`).join('');
 
   let done=new Set();
   try{done=new Set(JSON.parse(localStorage.getItem(c.key)||'[]'))}catch(e){}
@@ -716,6 +789,7 @@ const render=cid=>{
     save();sync(false);
   });
   sync(false);
+  drawBoard();
   requestAnimationFrame(()=>requestAnimationFrame(()=>phEl.classList.remove('noanim')));
 
   const fixed=[
@@ -762,6 +836,7 @@ const okId=/^f[1-3]-[0-9]$/;
 const makeCode=()=>{
   const o={};
   for(const cid of Object.keys(CH)){let v=[];try{v=JSON.parse(localStorage.getItem(CH[cid].key)||'[]')}catch(e){}o[cid]=Array.isArray(v)?v.filter(x=>okId.test(x)):[]}
+  o._m={};for(const cid of Object.keys(CH))o._m[cid]=getMind(cid);
   return 'RTR1-'+btoa(JSON.stringify(o));
 };
 document.getElementById('bk-copy').addEventListener('click',async()=>{
@@ -781,6 +856,7 @@ document.getElementById('bk-apply').addEventListener('click',()=>{
       const list=data[cid].filter(x=>typeof x==='string'&&okId.test(x));
       localStorage.setItem(CH[cid].key,JSON.stringify(list));
     }
+    if(data._m&&typeof data._m==='object')for(const cid of Object.keys(CH)){const v=String(data._m[cid]);if(MIND_OK.includes(v))localStorage.setItem('roteiro-mind-'+cid,v)}
   }catch(e){bkMsg.textContent="This browser didn't allow saving your checks.";return}
   bkMsg.textContent='Progress restored.';
   setTimeout(()=>location.reload(),600);
