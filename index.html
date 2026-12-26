@@ -213,6 +213,34 @@ footer{padding-top:0}
 @media (max-width:860px){.phase{padding:20px 18px}.ph-head{grid-template-columns:minmax(0,1fr);align-items:start}.ph-n{font-size:72px}.grid2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.sechead.sh1{display:contents}.sh1 h2{margin-bottom:16px}.metas .legend{order:2;margin-top:14px}.metas .note{order:3}.board{padding:4px 16px}.row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm tgt" "bar bar" "why why";gap:8px 12px;padding:16px 0}.tgt{font-size:36px}.seg{height:22px}.seg b{line-height:22px}.item label{grid-template-columns:30px 44px minmax(0,1fr);gap:12px}.k{font-size:30px}table{font-size:13px}th,td{padding:8px 5px}.panel{padding:6px 10px}.tabs a{padding:0 15px}.k.kx{font-size:22px}.phase.complete .ph-n{font-size:40px}.phase.complete h3{font-size:22px}.phase.complete .ph-tog{padding:0 14px}.ph-tog .tx{display:none}}
 @media (max-width:860px){.chars{gap:8px}.char{flex-basis:calc((100% - 16px)/3);flex-direction:column;justify-content:center;gap:6px;min-height:88px;padding:10px 6px;text-align:center}.char small{display:none}.char b{justify-content:center;font-size:19px;gap:6px}.emb{width:38px;height:38px}.emb svg{width:28px;height:28px}.char .done-badge{position:absolute;top:7px;right:7px;width:16px;height:16px}.char .done-badge::after{left:4px;top:3px;width:7px;height:4px;border-left-width:2.5px;border-bottom-width:2.5px}}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 28px;align-items:start}
+.stp{padding:20px 22px}
+.stp h3{font-size:26px;margin:0}
+.tgts{margin:10px 0 0}
+.tg{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.tg dt{font-weight:700;font-size:16px}
+.tv{margin:0;font:italic 800 36px/1 var(--disp);text-align:right}
+.tn{grid-column:1/-1;margin:0;font-size:14px;color:var(--mute)}
+.stp>.tn{margin-top:8px}
+.slots{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slots li{display:flex;align-items:flex-start;gap:10px;min-width:0;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#111}
+.sl-n{flex:none;font:italic 800 48px/.8 var(--disp);color:var(--lime)}
+@supports (-webkit-text-stroke:1px #000){.sl-n{color:transparent;-webkit-text-stroke:1.5px var(--lime)}}
+.sl-t{min-width:0}
+.sl-t b{display:block;font-size:15px;line-height:1.25}
+.sl-t small{display:block;margin-top:3px;font-size:13px;line-height:1.35;color:var(--mute)}
+.st-k{margin:20px 0 8px;font-weight:700;font-size:15px}
+.set{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;font-size:15px}
+.set .sk{color:var(--mute);font-size:13px;margin-right:5px}
+.subs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}
+.subs li{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.subs li+li::before{content:"\203A";content:"\203A"/"";color:var(--mute);font-size:20px;line-height:1;margin-right:2px}
+.sc{display:inline-block;padding:5px 12px;border:1.5px solid var(--line);border-radius:4px;transform:skewX(-12deg);font-size:14px;font-weight:500;background:#111}
+.sc>span{display:inline-block;transform:skewX(12deg)}
+.subs li:first-child .sc{border-color:var(--lime)}
+.eq{color:var(--mute);font-weight:700}
+@media (max-width:860px){.stats{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.slots{grid-template-columns:minmax(0,1fr)}.slots li{align-items:center}.sl-n{font-size:40px}.tv{font-size:32px}.stp{padding:18px 16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seg.on{animation:none}.prog i{transition:none}.ph-body{transition:none}}
 body{-webkit-tap-highlight-color:transparent}
 a,button,label{touch-action:manipulation}
@@ -264,6 +292,7 @@ a,button,label{touch-action:manipulation}
       <nav class="tabs" aria-label="Sunbringer sections">
         <a href="#sunbringer-goals"><b>Goals</b><small>How far to level each skill</small></a>
         <a href="#sunbringer-roadmap"><b>Roadmap</b><small>Three phases with a checklist</small></a>
+        <a href="#sunbringer-stats"><b>Stats</b><small>Targets, discs, and substats</small></a>
         <a href="#sunbringer-cost"><b>Cost</b><small>Materials for the whole plan</small></a>
         <a href="#sunbringer-sources"><b>Sources</b><small>Where the numbers come from</small></a>
       </nav>
@@ -310,6 +339,17 @@ a,button,label{touch-action:manipulation}
         <div id="phases-sunbringer"></div>
       </div>
     </section>
+    <section id="sunbringer-stats" class="band">
+      <div class="wrap">
+        <div class="sechead">
+          <div>
+            <h2>CRIT Rate and DEF carry her damage</h2>
+            <p>Targets are what the agent screen shows at level 60, with W-Engine and Drive Discs on.</p>
+          </div>
+        </div>
+        <div class="stats" id="stats-sunbringer"></div>
+      </div>
+    </section>
     <section id="sunbringer-cost" class="band">
       <div class="wrap grid2">
         <div>
@@ -342,7 +382,8 @@ a,button,label{touch-action:manipulation}
     <div class="wrap">
       <h2>Sunbringer sources</h2>
       <ul class="src">
-        <li><a href="https://www.icy-veins.com/zenless-zone-zero/sunbringer-guide-best-builds">Icy Veins: Sunbringer guide</a><span>Skill order and what each skill improves</span></li>
+        <li><a href="https://www.icy-veins.com/zenless-zone-zero/sunbringer-guide-best-builds">Icy Veins: Sunbringer guide</a><span>Skill order, CRIT Rate target, and discs</span></li>
+        <li><a href="https://www.prydwen.gg/zenless/characters/sunbringer">Prydwen: Sunbringer</a><span>DEF target, discs, substats, and sets</span></li>
         <li><a href="https://www.ldshop.gg/blog/zenless-zone-zero/sunbringer-build.html">LDShop: Sunbringer build</a><span>Targets per skill and kit summary</span></li>
         <li><a href="https://www.u7buy.com/blog/zenless-zone-zero-sunbringer-materials/">u7buy: Sunbringer materials</a><span>Costs per promotion, skill, and Core level</span></li>
         <li><a href="https://www.u7buy.com/blog/zenless-zone-zero-sunbringer-build/">u7buy: Sunbringer build</a><span>Skill order</span></li>
@@ -370,6 +411,7 @@ a,button,label{touch-action:manipulation}
       <nav class="tabs" aria-label="Robin sections">
         <a href="#robin-goals"><b>Goals</b><small>How far to level each skill</small></a>
         <a href="#robin-roadmap"><b>Roadmap</b><small>Two phases and the finishing touches</small></a>
+        <a href="#robin-stats"><b>Stats</b><small>Targets, discs, and substats</small></a>
         <a href="#robin-cost"><b>Cost</b><small>Materials for the whole plan</small></a>
         <a href="#robin-sources"><b>Sources</b><small>Where the numbers come from</small></a>
       </nav>
@@ -414,6 +456,17 @@ a,button,label{touch-action:manipulation}
         <div id="phases-robin"></div>
       </div>
     </section>
+    <section id="robin-stats" class="band">
+      <div class="wrap">
+        <div class="sechead">
+          <div>
+            <h2>HP first: 26,000 maxes her buff</h2>
+            <p>Targets are what the agent screen shows at level 60, with W-Engine and Drive Discs on.</p>
+          </div>
+        </div>
+        <div class="stats" id="stats-robin"></div>
+      </div>
+    </section>
     <section id="robin-cost" class="band">
       <div class="wrap grid2">
         <div>
@@ -448,11 +501,11 @@ a,button,label{touch-action:manipulation}
       <h2>Robin sources</h2>
       <ul class="src">
         <li><a href="https://mobalytics.gg/zzz/builds/robin-build">Mobalytics: Robin build</a><span>Skill order and what each skill improves</span></li>
-        <li><a href="https://www.icy-veins.com/zenless-zone-zero/robin-guide-best-builds">Icy Veins: Robin guide</a><span>Core and Special as priorities</span></li>
+        <li><a href="https://www.icy-veins.com/zenless-zone-zero/robin-guide-best-builds">Icy Veins: Robin guide</a><span>Core and Special as priorities, and disc 6 options</span></li>
         <li><a href="https://dotesports.com/zzz/news/zenless-zone-zero-3-4-livestream">Dotesports: free Robin in 3.4</a><span>Login gift and what comes with it</span></li>
         <li><a href="https://dotesports.com/zzz/guides/zenless-zone-zero-robin-materials-pre-farming-guide">Dotesports: Robin materials</a><span>Defense Seals and Ether Chips</span></li>
         <li><a href="https://www.u7buy.com/blog/zenless-zone-zero-robin-build/">u7buy: Robin build</a><span>HP target and DEF buff</span></li>
-        <li><a href="https://www.prydwen.gg/zenless/characters/robin">Prydwen: Robin</a><span>The 26,000 HP target after release</span></li>
+        <li><a href="https://www.prydwen.gg/zenless/characters/robin">Prydwen: Robin</a><span>HP target, discs, and substats after release</span></li>
         <li><a href="https://genshin-builds.com/en/zenless/characters/robin">GenshinBuilds: Robin</a><span>How the DEF per 1,000 HP grows with her Special level</span></li>
         <li><a href="https://zenless-zone-zero.fandom.com/wiki/Soldier_11">ZZZ Wiki (Fandom)</a><span>Agent levels that unlock skills and Core</span></li>
       </ul>
@@ -477,6 +530,7 @@ a,button,label{touch-action:manipulation}
       <nav class="tabs" aria-label="Pan Yinhu sections">
         <a href="#panyinhu-goals"><b>Goals</b><small>How far to level each skill</small></a>
         <a href="#panyinhu-roadmap"><b>Roadmap</b><small>Three phases with a checklist</small></a>
+        <a href="#panyinhu-stats"><b>Stats</b><small>Targets, discs, and substats</small></a>
         <a href="#panyinhu-cost"><b>Cost</b><small>Materials for the whole plan</small></a>
         <a href="#panyinhu-sources"><b>Sources</b><small>Where the numbers come from</small></a>
       </nav>
@@ -523,6 +577,17 @@ a,button,label{touch-action:manipulation}
         <div id="phases-panyinhu"></div>
       </div>
     </section>
+    <section id="panyinhu-stats" class="band">
+      <div class="wrap">
+        <div class="sechead">
+          <div>
+            <h2>ATK up to 3,000, then CRIT</h2>
+            <p>Targets are what the agent screen shows at level 60, with W-Engine and Drive Discs on.</p>
+          </div>
+        </div>
+        <div class="stats" id="stats-panyinhu"></div>
+      </div>
+    </section>
     <section id="panyinhu-cost" class="band">
       <div class="wrap grid2">
         <div>
@@ -556,8 +621,8 @@ a,button,label{touch-action:manipulation}
       <h2>Pan Yinhu sources</h2>
       <ul class="src">
         <li><a href="https://game8.co/games/Zenless-Zone-Zero/archives/517115">Game8: Pan Yinhu build</a><span>Skill order and what his buffs scale with</span></li>
-        <li><a href="https://www.icy-veins.com/zenless-zone-zero/pan-yinhu-guide-best-builds">Icy Veins: Pan Yinhu guide</a><span>Core first, and his Sheer Force cap at M6</span></li>
-        <li><a href="https://www.prydwen.gg/zenless/characters/pan-yinhu">Prydwen: Pan Yinhu</a><span>How his EX passes Meridian Flow, and the skill levels from M3 and M5</span></li>
+        <li><a href="https://www.icy-veins.com/zenless-zone-zero/pan-yinhu-guide-best-builds">Icy Veins: Pan Yinhu guide</a><span>Core first, his Sheer Force cap at M6, and ATK discs</span></li>
+        <li><a href="https://www.prydwen.gg/zenless/characters/pan-yinhu">Prydwen: Pan Yinhu</a><span>How his EX passes Meridian Flow, his discs and sets, and the levels from M3 and M5</span></li>
         <li><a href="https://esports.gg/guides/zenless-zone-zero-zzz/farm-for-pan-yinhus-materials-zenless-zone-zero/">esports.gg: Pan Yinhu materials</a><span>Defense Seals, Physical Chips, and Core costs</span></li>
         <li><a href="https://gurugamer.com/mobile-games/zenless-zone-zero-pan-yinhu-build-guide-24871/amp">Gurugamer: Pan Yinhu build</a><span>ATK target for the Sheer Force cap</span></li>
         <li><a href="https://zenless-zone-zero.fandom.com/wiki/Soldier_11">ZZZ Wiki (Fandom)</a><span>Agent levels that unlock skills and Core</span></li>
@@ -583,6 +648,7 @@ a,button,label{touch-action:manipulation}
       <nav class="tabs" aria-label="Rina sections">
         <a href="#rina-goals"><b>Goals</b><small>How far to level each skill</small></a>
         <a href="#rina-roadmap"><b>Roadmap</b><small>Three phases with a checklist</small></a>
+        <a href="#rina-stats"><b>Stats</b><small>Targets, discs, and substats</small></a>
         <a href="#rina-cost"><b>Cost</b><small>Materials for the whole plan</small></a>
         <a href="#rina-sources"><b>Sources</b><small>Where the numbers come from</small></a>
       </nav>
@@ -629,6 +695,17 @@ a,button,label{touch-action:manipulation}
         <div id="phases-rina"></div>
       </div>
     </section>
+    <section id="rina-stats" class="band">
+      <div class="wrap">
+        <div class="sechead">
+          <div>
+            <h2>PEN Ratio first, then Energy Regen</h2>
+            <p>Targets are what the agent screen shows at level 60, with W-Engine and Drive Discs on.</p>
+          </div>
+        </div>
+        <div class="stats" id="stats-rina"></div>
+      </div>
+    </section>
     <section id="rina-cost" class="band">
       <div class="wrap grid2">
         <div>
@@ -662,9 +739,9 @@ a,button,label{touch-action:manipulation}
     <div class="wrap">
       <h2>Rina sources</h2>
       <ul class="src">
-        <li><a href="https://www.icy-veins.com/zenless-zone-zero/alexandrina-sebastiane-guide-best-builds">Icy Veins: Rina guide</a><span>Core first, then Ultimate and Special, and the 72% PEN Ratio target</span></li>
+        <li><a href="https://www.icy-veins.com/zenless-zone-zero/alexandrina-sebastiane-guide-best-builds">Icy Veins: Rina guide</a><span>Core first, then Ultimate and Special, the 72% PEN Ratio target, and sets</span></li>
         <li><a href="https://www.icy-veins.com/zenless-zone-zero/alexandrina-sebastiane-profile-skills-mindscapes">Icy Veins: Rina skills and Mindscapes</a><span>Core Passive formula, Potential tier 6, and Mindscapes</span></li>
-        <li><a href="https://www.prydwen.gg/zenless/characters/rina">Prydwen: Rina</a><span>Skill order, Potential numbers, and the levels from M3 and M5</span></li>
+        <li><a href="https://www.prydwen.gg/zenless/characters/rina">Prydwen: Rina</a><span>Skill order, Potential numbers, discs and substats, and the levels from M3 and M5</span></li>
         <li><a href="https://game8.co/games/Zenless-Zone-Zero/archives/436876">Game8: Rina build</a><span>Core and Special as top priorities</span></li>
         <li><a href="https://zenless-zone-zero.fandom.com/wiki/Alexandrina_Sebastiane">ZZZ Wiki (Fandom): Alexandrina Sebastiane</a><span>Core levels A to F and the Core Passive range</span></li>
         <li><a href="https://www.oneesports.gg/zenless-zone-zero/rina-materials-promotion/">ONE Esports: Rina materials</a><span>Support Seals and Shock Chips</span></li>
@@ -691,6 +768,7 @@ a,button,label{touch-action:manipulation}
       <nav class="tabs" aria-label="Pulchra sections">
         <a href="#pulchra-goals"><b>Goals</b><small>How far to level each skill</small></a>
         <a href="#pulchra-roadmap"><b>Roadmap</b><small>Three phases with a checklist</small></a>
+        <a href="#pulchra-stats"><b>Stats</b><small>Targets, discs, and substats</small></a>
         <a href="#pulchra-cost"><b>Cost</b><small>Materials for the whole plan</small></a>
         <a href="#pulchra-sources"><b>Sources</b><small>Where the numbers come from</small></a>
       </nav>
@@ -737,6 +815,17 @@ a,button,label{touch-action:manipulation}
         <div id="phases-pulchra"></div>
       </div>
     </section>
+    <section id="pulchra-stats" class="band">
+      <div class="wrap">
+        <div class="sechead">
+          <div>
+            <h2>Impact first, then CRIT Rate</h2>
+            <p>Targets are what the agent screen shows at level 60, with W-Engine and Drive Discs on.</p>
+          </div>
+        </div>
+        <div class="stats" id="stats-pulchra"></div>
+      </div>
+    </section>
     <section id="pulchra-cost" class="band">
       <div class="wrap grid2">
         <div>
@@ -769,8 +858,8 @@ a,button,label{touch-action:manipulation}
     <div class="wrap">
       <h2>Pulchra sources</h2>
       <ul class="src">
-        <li><a href="https://game8.co/games/Zenless-Zone-Zero/archives/495110">Game8: Pulchra build</a><span>Skill order and why each skill matters</span></li>
-        <li><a href="https://www.prydwen.gg/zenless/characters/pulchra">Prydwen: Pulchra</a><span>Skill order, Impact target, and Mindscapes</span></li>
+        <li><a href="https://game8.co/games/Zenless-Zone-Zero/archives/495110">Game8: Pulchra build</a><span>Skill order, main stats, and substats</span></li>
+        <li><a href="https://www.prydwen.gg/zenless/characters/pulchra">Prydwen: Pulchra</a><span>Skill order, Impact and CRIT targets, discs, and sets</span></li>
         <li><a href="https://game8.co/games/Zenless-Zone-Zero/archives/522693">Game8: Pulchra materials</a><span>Stun Seals, Physical Chips, and Core costs</span></li>
         <li><a href="https://www.lootbar.com/blog/en/zenless-zone-zero-pulchra-materials.html">LootBar: Pulchra materials</a><span>Promotion costs per level</span></li>
         <li><a href="https://genshin-builds.com/en/zenless/characters/pulchra">GenshinBuilds: Pulchra</a><span>Core first for team Daze</span></li>
@@ -824,6 +913,14 @@ const mindKnown=cid=>storedMind(cid)!==null||CH[cid].mind!==undefined;
 const CH={
   sunbringer:{
     key:'sunbringer-roteiro-v1',
+    st:{
+      tg:[['CRIT Rate','128%','On the agent screen, or 148% without Dragonfire Mirage. Past 100%, CRIT Rate triggers extra Laceration checks.'],
+          ['DEF','2,300+','Her Sharp damage uses DEF as its multiplier.']],
+      disc:[['CRIT Rate',''],['Fire DMG','or DEF%'],['DEF%','']],
+      set:['Monument of the Star','Woodpecker Electro','Thorned Rose 4-piece is the fallback.'],
+      sub:'CRIT Rate > DEF% > CRIT DMG > PEN > DEF',
+      subn:'Her CRIT DMG also turns into CRIT Rate, at 0.35% per 1%.'
+    },
     mind:0,
     seals:'Armorer Seals (Basic, Advanced, Bladebearer)',
     names:{sb:'Basic Armorer Seal',sa:'Advanced Armorer Seal',st:'Bladebearer Seal',b:'Basic Burn Chip',a:'Advanced Burn Chip',s:'Specialized Burn Chip'},
@@ -851,6 +948,14 @@ const CH={
   },
   robin:{
     key:'robin-roteiro-v1',
+    st:{
+      tg:[['Initial HP','26,000','Maxes the DEF buff she gives the team.'],
+          ['CRIT Rate','30%+','With 50% CRIT DMG or more, for her own damage once HP is done.']],
+      disc:[['HP%',''],['HP%',''],['HP%','Energy Regen or Impact once you reach 26,000']],
+      set:['Bunny in Wonderland','Yunkui Tales',''],
+      sub:'HP% > HP > CRIT Rate = CRIT DMG',
+      subn:'HP substats only until 26,000 initial HP.'
+    },
     mind:0,
     seals:'Defense Seals (Basic, Advanced, Defender)',
     names:{sb:'Basic Defense Seal',sa:'Advanced Defense Seal',st:'Defender Seal',b:'Basic Ether Chip',a:'Advanced Ether Chip',s:'Specialized Ether Chip'},
@@ -878,6 +983,13 @@ const CH={
   },
   panyinhu:{
     key:'panyinhu-roteiro-v1',
+    st:{
+      tg:[['Initial ATK','3,000','Maxes his Sheer Force buff: 540, or 720 at M6. Past that, more ATK adds nothing to it.']],
+      disc:[['ATK%','CRIT Rate or CRIT DMG once you reach 3,000'],['ATK%','or Physical DMG'],['ATK%','Energy Regen if his EX is often not ready']],
+      set:['Astral Voice','Hormone Punk','Swing Jazz 4-piece also works.'],
+      sub:'ATK% > ATK > CRIT Rate = CRIT DMG > PEN',
+      subn:'ATK substats only until 3,000 initial ATK.'
+    },
     mind:4,
     seals:'Defense Seals (Basic, Advanced, Defender)',
     names:{sb:'Basic Defense Seal',sa:'Advanced Defense Seal',st:'Defender Seal',b:'Basic Physical Chip',a:'Advanced Physical Chip',s:'Specialized Physical Chip'},
@@ -905,6 +1017,14 @@ const CH={
   }
   ,rina:{
     key:'rina-roteiro-v1',
+    st:{
+      tg:[['PEN Ratio','72%','Maxes the PEN Ratio buff from her Core at F. Her Potential tier 6 caps at the same 72%.'],
+          ['ATK','2,000+','Optional, for her own damage.']],
+      disc:[['ATK%','Anomaly Proficiency in Anomaly teams, or CRIT Rate'],['PEN Ratio',''],['Energy Regen','or ATK%']],
+      set:['Moonlight Lullaby','Puffer Electro','Puffer Electro adds PEN Ratio, so 72% comes sooner. Swing Jazz 4-piece also works.'],
+      sub:'ATK% = CRIT Rate = Anomaly Proficiency > CRIT DMG > PEN > ATK',
+      subn:''
+    },
     seals:'Support Seals (Basic, Advanced, Ruler)',
     names:{sb:'Basic Support Seal',sa:'Advanced Support Seal',st:'Ruler Seal',b:'Basic Shock Chip',a:'Advanced Shock Chip',s:'Specialized Shock Chip'},
     plan:[
@@ -931,6 +1051,15 @@ const CH={
   },
   pulchra:{
     key:'pulchra-roteiro-v1',
+    st:{
+      tg:[['Impact','170+','Her Daze grows with it. Aim for 169 to 189 or more.'],
+          ['CRIT Rate','50%','Needed for the King of the Summit 4-piece.'],
+          ['ATK','1,800+','Optional, for her own damage.']],
+      disc:[['CRIT Rate','or CRIT DMG. Anomaly Proficiency in Anomaly teams.'],['ATK%','or Physical DMG'],['Impact','']],
+      set:['King of the Summit','Shockstar Disco','King of the Summit needs 50% CRIT Rate and works once per team. If someone else has it, use Astral Voice 4-piece.'],
+      sub:'CRIT Rate = CRIT DMG > ATK% > PEN = ATK',
+      subn:''
+    },
     seals:'Stun Seals (Basic, Advanced, Buster)',
     names:{sb:'Basic Stun Seal',sa:'Advanced Stun Seal',st:'Buster Seal',b:'Basic Physical Chip',a:'Advanced Physical Chip',s:'Specialized Physical Chip'},
     plan:[
@@ -1083,6 +1212,14 @@ const render=cid=>{
   sync(false);
   drawBoard();
   requestAnimationFrame(()=>requestAnimationFrame(()=>phEl.classList.remove('noanim')));
+
+  const st=c.st;
+  const subs=st.sub.split(' > ').map(g=>`<li>${g.split(' = ').map(x=>`<span class="sc"><span>${x}</span></span>`).join('<span class="eq"><span aria-hidden="true">=</span><span class="sr">, tied with</span></span>')}</li>`).join('');
+  document.getElementById('stats-'+cid).innerHTML=
+    `<div class="panel stp"><h3>Targets</h3><dl class="tgts">${st.tg.map(([nm,v,t])=>`<div class="tg"><dt>${nm}</dt><dd class="tv">${v}</dd><dd class="tn">${t}</dd></div>`).join('')}</dl></div>`+
+    `<div class="panel stp"><h3>Drive Discs</h3><ol class="slots">${st.disc.map(([m,a],i)=>`<li><span class="sl-n" aria-hidden="true">${i+4}</span><span class="sl-t"><span class="sr">Disc ${i+4}: </span><b>${m}</b>${a?`<small>${a}</small>`:''}</span></li>`).join('')}</ol>`+
+    `<p class="st-k">Set</p><p class="set"><span><span class="sk">4-piece</span><b>${st.set[0]}</b></span><span><span class="sk">2-piece</span><b>${st.set[1]}</b></span></p>${st.set[2]?`<p class="tn">${st.set[2]}</p>`:''}`+
+    `<p class="st-k">Substats, best first</p><ol class="subs">${subs}</ol>${st.subn?`<p class="tn">${st.subn}</p>`:''}</div>`;
 
   const fixed=[
     [c.seals,`${plan.sb}/${plan.sa}/${plan.st}`,`${max.sb}/${max.sa}/${max.st}`],
