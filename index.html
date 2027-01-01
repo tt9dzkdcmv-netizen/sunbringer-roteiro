@@ -216,6 +216,7 @@ footer{padding-top:0}
 @media (max-width:1099px){.row{grid-template-columns:200px minmax(0,1fr) 64px;grid-template-areas:"nm bar tgt" "nm why why"}}
 @media (max-width:860px){.phase{padding:20px 18px}.ph-head{grid-template-columns:minmax(0,1fr);align-items:start}.ph-n{font-size:72px}.grid2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.sechead.sh1{display:contents}.sh1 h2{margin-bottom:16px}.metas .legend{order:2;margin-top:14px}.metas .note{order:3}.board{padding:4px 16px}.row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm tgt" "bar bar" "why why";gap:8px 12px;padding:16px 0}.tgt{font-size:36px}.seg{height:22px}.seg b{line-height:22px}.item label{grid-template-columns:30px 44px minmax(0,1fr);gap:12px}.k{font-size:30px}table{font-size:13px}th,td{padding:8px 5px}.panel{padding:6px 10px}.tabs a{padding:0 15px}.k.kx{font-size:22px}.phase.complete .ph-n{font-size:40px}.phase.complete h3{font-size:22px}.phase.complete .ph-tog{padding:0 14px}.ph-tog .tx{display:none}}
+@media (max-width:860px){.char:last-child:nth-child(3n+1){flex-direction:row;min-height:64px;gap:12px}}
 @media (max-width:860px){.chars{gap:8px}.char{flex-basis:calc((100% - 16px)/3);flex-direction:column;justify-content:center;gap:6px;min-height:88px;padding:10px 6px;text-align:center}.char small{display:none}.char b{justify-content:center;font-size:19px;gap:6px}.emb{width:38px;height:38px}.emb svg{width:28px;height:28px}.char .done-badge{position:absolute;top:7px;right:7px;width:16px;height:16px}.char .done-badge::after{left:4px;top:3px;width:7px;height:4px;border-left-width:2.5px;border-bottom-width:2.5px}}
 .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 28px;align-items:start}
 .stp{padding:20px 22px}
@@ -271,6 +272,10 @@ a,button,label{touch-action:manipulation}
       <button class="char" type="button" role="tab" id="t-rina" data-c="rina" data-label="Rina, Electric Support" aria-controls="p-rina" aria-selected="false" tabindex="-1">
         <span class="emb"><svg viewBox="0 0 36 36" aria-hidden="true"><g stroke="#5b8cff" stroke-linecap="round" fill="none"><path d="M6 7h24M18 3v10" stroke-width="3.2"/><path d="M6 7v14M30 7v14" stroke-width="1.6"/></g><circle cx="6" cy="23" r="2.4" fill="#5b8cff"/><circle cx="30" cy="23" r="2.4" fill="#5b8cff"/><path d="M20.5 14l-8 11h5l-2 8 8-11.5h-5z" fill="#5b8cff"/></svg></span>
         <span><b>Rina<span class="done-badge" aria-hidden="true"></span></b><small>Electric Support</small></span>
+      </button>
+      <button class="char" type="button" role="tab" id="t-jane" data-c="jane" data-label="Jane Doe, Physical Anomaly" aria-controls="p-jane" aria-selected="false" tabindex="-1">
+        <span class="emb"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 14c4-4 10-4 14 0c4-4 10-4 14 0c0 7-4 11-9 11c-3 0-4-2-5-4c-1 2-2 4-5 4c-5 0-9-4-9-11z" fill="#f5c542"/><ellipse cx="11" cy="17" rx="3.2" ry="2.3" fill="#050505"/><ellipse cx="25" cy="17" rx="3.2" ry="2.3" fill="#050505"/></svg></span>
+        <span><b>Jane Doe<span class="done-badge" aria-hidden="true"></span></b><small>Physical Anomaly</small></span>
       </button>
       <button class="char" type="button" role="tab" id="t-koleda" data-c="koleda" data-label="Koleda, Fire Stun" aria-controls="p-koleda" aria-selected="false" tabindex="-1">
         <span class="emb"><svg viewBox="0 0 36 36" aria-hidden="true"><g transform="rotate(35 18 18)" fill="#ff6b2c"><rect x="7" y="5" width="22" height="9" rx="2"/><rect x="15.75" y="14" width="4.5" height="19" rx="2"/></g><g transform="rotate(35 18 18)" fill="#050505"><rect x="11" y="5" width="2.2" height="9"/><rect x="22.8" y="5" width="2.2" height="9"/></g></svg></span>
@@ -537,7 +542,7 @@ a,button,label{touch-action:manipulation}
         </div>
         <h1>Pan Yinhu: level and skill roadmap</h1>
         <p class="lede">Core to F, and Special and Chain to <span class="lv" data-lv="12">12</span>. Assist stops at <span class="lv" data-lv="9">9</span>, and Basic and Dodge stay at <span class="lv" data-lv="1">1</span>, so the plan uses 2 Hamster Cage Passes instead of 5.</p>
-        <p class="prio"><b>Priority 6.</b> T1.5 on Prydwen, and his Sheer Force buff only helps Rupture agents.</p>
+        <p class="prio"><b>Priority 7.</b> T1.5 on Prydwen, and his Sheer Force buff only helps Rupture agents.</p>
       </div>
       <nav class="tabs" aria-label="Pan Yinhu sections">
         <a href="#panyinhu-goals"><b>Goals</b><small>How far to level each skill</small></a>
@@ -884,6 +889,125 @@ a,button,label{touch-action:manipulation}
   </section>
 </div>
 
+<div id="p-jane" class="pane" role="tabpanel" aria-labelledby="t-jane" hidden>
+  <header class="band top">
+    <div class="wrap hgrid">
+      <div>
+        <div class="chips">
+          <span class="rank" title="S-Rank">S</span>
+          <span class="chip"><span>Anomaly</span></span>
+          <span class="chip phys"><span>Physical</span></span>
+          <span class="chip"><span>Criminal Investigation Special Response Team</span></span>
+          <span class="chip done" id="done-jane" hidden><span><span class="done-badge" aria-hidden="true"></span>Roadmap complete</span></span>
+        </div>
+        <h1>Jane Doe: level and skill roadmap</h1>
+        <p class="lede">Core to F, and Chain and Special to <span class="lv" data-lv="11">11</span>, with <span class="lv" data-lv="12">12</span> as an option. Basic and Dodge stop at <span class="lv" data-lv="7">7</span> and Assist stays at <span class="lv" data-lv="1">1</span>, so the plan needs no Hamster Cage Pass. Her Potential is in phase 3.</p>
+        <p class="prio"><b>Priority 5.</b> A T1 Anomaly DPS on Prydwen at P6, right behind the T0.5 agents.</p>
+      </div>
+      <nav class="tabs" aria-label="Jane Doe sections">
+        <a href="#jane-goals"><b>Goals</b><small>How far to level each skill</small></a>
+        <a href="#jane-roadmap"><b>Roadmap</b><small>Three phases with a checklist</small></a>
+        <a href="#jane-stats"><b>Stats</b><small>Targets, discs, and substats</small></a>
+        <a href="#jane-cost"><b>Cost</b><small>Materials for the whole plan</small></a>
+        <a href="#jane-sources"><b>Sources</b><small>Where the numbers come from</small></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="jane-goals" class="band">
+      <div class="wrap metas">
+        <div class="sechead sh1">
+          <h2>Core first, then her Ultimate and EX</h2>
+          <ul class="legend" aria-label="Legend">
+            <li><span class="sw p1"></span>Phase 1</li>
+            <li><span class="sw p2"></span>Phase 2</li>
+            <li><span class="sw p3"></span>Phase 3</li>
+            <li><span class="sw opt"></span>Optional</li>
+            <li><span class="sw base"></span>Starting level</li>
+            <li class="lg-bon"><span class="sw bon"></span>Mindscape bonus</li>
+            <li><span class="dia"></span>Uses 1 Hamster Cage Pass</li>
+          </ul>
+        </div>
+        <div class="mind" role="radiogroup" aria-label="Mindscape for Jane Doe">
+          <span class="mind-l">Mindscape</span>
+          <span class="seg-ctl">
+            <input type="radio" name="mind-jane" id="mind-jane-0" value="0"><label for="mind-jane-0">M0–M2</label>
+            <input type="radio" name="mind-jane" id="mind-jane-2" value="2"><label for="mind-jane-2">M3–M4</label>
+            <input type="radio" name="mind-jane" id="mind-jane-4" value="4"><label for="mind-jane-4">M5–M6</label>
+          </span>
+        </div>
+        <p class="mhint" id="mhint-jane" hidden>Pick your Mindscape so the levels match your game.</p>
+        <div class="board" id="board-jane" role="list"></div>
+        <p class="note">Prydwen and Icy Veins put Chain and Special right after Core, and Icy Veins adds that skills matter less to an Anomaly agent than Core does. Game8, an older guide, ranks Dodge higher because she uses it a lot on the field. Mindscapes 3 and 5 each add 2 free levels to every skill except Core. Pick yours above and the levels on this page match the game.</p>
+      </div>
+    </section>
+    <section id="jane-roadmap" class="band">
+      <div class="wrap">
+        <div class="sechead">
+          <div>
+            <h2>Three phases, paced by her level</h2>
+            <p>Promotions happen at levels 10, 20, 30, 40, and 50. Each Core letter and each new skill cap unlocks at levels 15, 25, 35, 45, 55, and 60. Check off what you've done: it's saved on your iPhone, even offline.</p>
+            <p class="mnote" id="mnote-jane" hidden></p>
+          </div>
+          <button class="btn" id="reset-jane" type="button">Clear checks</button>
+        </div>
+        <div id="phases-jane"></div>
+      </div>
+    </section>
+    <section id="jane-stats" class="band">
+      <div class="wrap">
+        <div class="sechead">
+          <div>
+            <h2>Anomaly Proficiency to 420, then ATK</h2>
+            <p>Targets are what the agent screen shows at level 60, with W-Engine and Drive Discs on.</p>
+          </div>
+        </div>
+        <div class="stats" id="stats-jane"></div>
+      </div>
+    </section>
+    <section id="jane-cost" class="band">
+      <div class="wrap grid2">
+        <div>
+          <div class="sechead">
+            <div>
+              <h2 id="custoTitle-jane">This plan saves Hamster Cage Passes and Dennies</h2>
+              <p>Compared with maxing all five skills. W-Engine and Drive Discs not included.</p>
+            </div>
+          </div>
+          <div class="panel scroll">
+            <table>
+              <thead><tr><th>Material</th><th>Plan</th><th>Max</th><th>Savings</th></tr></thead>
+              <tbody id="costBody-jane"></tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="panel farm" aria-labelledby="farm-jane">
+          <h3 id="farm-jane">Where to farm</h3>
+          <ul>
+            <li><b>Physical Chips and Anomaly Seals</b><span>HIA Combat Simulation</span></li>
+            <li><b>Core HDD</b><span>Expert Challenge, 40 Battery per run</span></li>
+            <li><b>Weekly boss drop</b><span>Notorious Hunt, limited each week</span></li>
+            <li><b>Hamster Cage Pass</b><span>Only for the optional level 12</span></li>
+            <li><b>Potential Silhouette</b><span>Daily Performance from Ridu Weekly and Outpost Logistics</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <section id="jane-sources" class="band srcband">
+    <div class="wrap">
+      <h2>Jane Doe sources</h2>
+      <ul class="src">
+        <li><a href="https://www.prydwen.gg/zenless/characters/jane-doe">Prydwen: Jane Doe</a><span>Skill order, Potential, stat targets, discs, and sets</span></li>
+        <li><a href="https://www.icy-veins.com/zenless-zone-zero/jane-doe-guide-best-builds">Icy Veins: Jane Doe guide</a><span>Why Core comes first, the 420 Anomaly Proficiency target, and discs</span></li>
+        <li><a href="https://game8.co/games/Zenless-Zone-Zero/archives/461990">Game8: Jane build</a><span>Skill ratings, discs, and W-Engines</span></li>
+        <li><a href="https://mobalytics.gg/zzz/characters/jane">Mobalytics: Jane</a><span>Anomaly Seals, Physical Chips, and total costs</span></li>
+        <li><a href="https://zenless-zone-zero.fandom.com/wiki/Soldier_11">ZZZ Wiki (Fandom)</a><span>Agent levels that unlock skills and Core</span></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
 <div id="p-koleda" class="pane" role="tabpanel" aria-labelledby="t-koleda" hidden>
   <header class="band top">
     <div class="wrap hgrid">
@@ -897,7 +1021,7 @@ a,button,label{touch-action:manipulation}
         </div>
         <h1>Koleda: level and skill roadmap</h1>
         <p class="lede">Core to F, and Special and Chain to <span class="lv" data-lv="12">12</span>. Assist stops at <span class="lv" data-lv="9">9</span>, and Basic and Dodge stay at <span class="lv" data-lv="1">1</span>, so the plan uses 2 Hamster Cage Passes instead of 5. Her Potential, which reworks her kit, is in phase 3.</p>
-        <p class="prio"><b>Priority 5.</b> T1.5 on Prydwen even at P6. She ties with Pan Yinhu but goes first as the only Stun here.</p>
+        <p class="prio"><b>Priority 6.</b> T1.5 on Prydwen even at P6. She ties with Pan Yinhu but goes first as the only Stun here.</p>
       </div>
       <nav class="tabs" aria-label="Koleda sections">
         <a href="#koleda-goals"><b>Goals</b><small>How far to level each skill</small></a>
@@ -1017,7 +1141,7 @@ a,button,label{touch-action:manipulation}
       </div>
       <p class="bk-msg" id="bk-msg" role="status"></p>
     </section>
-    <p class="fine">Updated December 29, 2026. Fan guide, not affiliated with HoYoverse.</p>
+    <p class="fine">Updated January 1, 2027. Fan guide, not affiliated with HoYoverse.</p>
   </div>
 </footer>
 
@@ -1254,6 +1378,41 @@ const CH={
         {k:'{12}',t:'Special Attack from {8} to {12}',d:'Uses the third Hamster Cage Pass'},{k:'CR',t:'CRIT Rate 72% on the agent screen',d:'Sol Exuvia and M1 already give 28% of it.'},{k:'{1}',t:'Assist and Dodge stay at {1}',d:'Only level them if you have everything else'}]}
     ]
   }
+  ,jane:{
+    key:'jane-roteiro-v1',
+    st:{
+      tg:[['Anomaly Proficiency','420','In combat. Maxes the 600 flat ATK her Core gives in Passion State.'],
+          ['ATK','2,300+','Her second most important stat. Aim for 2,300 to 2,800.'],
+          ['Anomaly Mastery','192+','Disc 6 with Anomaly Mastery gets her there.']],
+      disc:[['Anomaly Proficiency',''],['PEN Ratio','or Physical DMG'],['Anomaly Mastery','']],
+      set:['Fanged Metal','Puffer Electro','Prydwen marks Puffer Electro as the pick. Game8 prefers Freedom Blues, for more Anomaly Proficiency.'],
+      sub:'Anomaly Proficiency > ATK% > PEN = ATK',
+      subn:''
+    },
+    seals:'Anomaly Seals (Basic, Advanced, Controller)',
+    names:{sb:'Basic Anomaly Seal',sa:'Advanced Anomaly Seal',st:'Controller Seal',b:'Basic Physical Chip',a:'Advanced Physical Chip',s:'Specialized Physical Chip'},
+    plan:[
+      {promo:[10,20,30],core:'ABC',sk:[['chain',2,7],['ex',2,7]]},
+      {promo:[40,50],core:'DEF',sk:[['chain',8,11],['ex',8,11]]},
+      {promo:[],core:'',sk:[['basic',2,7],['dodge',2,7]]}
+    ],
+    rows:[
+      {id:'core',nm:'Core Skill',sub:'Levels A to F',tgt:'F',why:'At F it gives up to 600 ATK and 25% Anomaly Buildup Rate in Passion State, and it lets Assaults on Gnawed enemies crit.'},
+      {id:'chain',nm:'Chain Attack',sub:'Includes the Ultimate',tgt:11,opt:12,why:'A high priority for Prydwen and Icy Veins. Level {11} needs no Hamster Cage Pass.'},
+      {id:'ex',nm:'Special Attack',sub:'EX included',tgt:11,opt:12,why:'The other high priority. Skills matter less than Core for her damage, so 12 is optional.'},
+      {id:'basic',nm:'Basic Attack',sub:'On-field combos',tgt:7,why:'Third for Prydwen. Up to level {7} it only takes Basic and Advanced chips.'},
+      {id:'dodge',nm:'Dodge',sub:'Dash Attacks and Dodge Counters',tgt:7,why:'Game8 rates it high because she uses her Dash Attacks and Dodge Counters a lot on the field.'},
+      {id:'assist',nm:'Assist',sub:'Off rotation',tgt:1,why:'Last for Prydwen and Game8.'}
+    ],
+    ph:[
+      {t:'Power up the kit',rng:'Phase 1, Lv 1 to 40',p:'A cheap phase: up to level {7}, skills only need Basic and Advanced chips.',cap:'Agent level',it:[
+        {k:'10',pr:10},{k:'15',t:'Core A and skills to {3}',d:'Chain and Special'},{k:'20',pr:20},{k:'25',t:'Core B and skills to {5}',d:'Same two'},{k:'30',pr:30},{k:'35',t:'Core C and skills to {7}',d:'Same two'}]},
+      {t:'Max the Core',rng:'Phase 2, Lv 40 to 60',p:'Core D to F, the levels that matter most for her, and Chain and Special to {11}. This is where the weekly boss comes in.',cap:'Agent level',it:[
+        {k:'40',pr:40},{k:'45',t:'Core D, Chain and Special to {9}',d:'First weekly boss drops'},{k:'50',pr:50},{k:'55',t:'Core E, Chain and Special to {11}'},{k:'60',t:'Core F',d:'Chain and Special to {12} are optional and take 2 Hamster Cage Passes.'},{k:'W',t:'W-Engine to 60, alongside her',d:'Sharpened Stinger, her signature, is the best pick. Weeping Gemini is the A-Rank option.'}]},
+      {t:'Finishing touches',rng:'Phase 3, at Lv 60',p:'From here on, the investment goes into Drive Discs and her Potential.',cap:'Target',it:[
+        {k:'{7}',t:'Basic Attack and Dodge to {7}',d:'Up to level {7}, they only take Basic and Advanced chips'},{k:'AP',t:'Anomaly Proficiency 420 in combat',d:'Maxes the 600 flat ATK her Core gives in Passion State.'},{k:'P6',t:'Potential level 6',d:'Level 1 unlocks her reworked kit, and level 6 adds 30% CRIT DMG to her own Assaults. Paid with Potential Silhouettes from Daily Performance.'},{k:'{1}',t:'Assist stays at {1}',d:'Only level it if you have everything else'}]}
+    ]
+  }
 };
 
 const render=cid=>{
@@ -1399,9 +1558,9 @@ const render=cid=>{
   ];
   document.getElementById('costBody-'+cid).innerHTML=
     [['Dennies','d'],[NAME.b,'b'],[NAME.a,'a'],[NAME.s,'s'],['Hamster Cage Pass','h']]
-    .map(([label,key])=>{const sv=max[key]-plan[key];return `<tr><td>${label}</td><td>${n(plan[key])}</td><td>${n(max[key])}</td><td class="sv">${sv?n(sv):'—'}</td></tr>`}).join('')+
+    .map(([label,key])=>{const pv=plan[key]||0,mv=max[key]||0,sv=mv-pv;return `<tr><td>${label}</td><td>${n(pv)}</td><td>${n(mv)}</td><td class="sv">${sv?n(sv):'—'}</td></tr>`}).join('')+
     fixed.map(([label,a,b])=>`<tr><td>${label}</td><td>${a}</td><td>${b}</td><td>—</td></tr>`).join('');
-  document.getElementById('custoTitle-'+cid).textContent=`This plan saves ${n(max.h-plan.h)} Hamster Cage Passes and ${kd(max.d-plan.d)}`;
+  document.getElementById('custoTitle-'+cid).textContent=`This plan saves ${n((max.h||0)-(plan.h||0))} Hamster Cage Passes and ${kd(max.d-plan.d)}`;
 };
 Object.keys(CH).forEach(render);
 
