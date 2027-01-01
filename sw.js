@@ -1,6 +1,6 @@
 // Stores the page and its files on the device so it opens without internet.
 // When publishing a new version, bump the cache name (v5 -> v6).
-const CACHE = 'sunbringer-v12';
+const CACHE = 'sunbringer-v13';
 const ASSETS = [
   './',
   './index.html',
